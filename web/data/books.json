@@ -1,0 +1,1230 @@
+[
+{
+"id": "ru-001",
+"lang": "ru",
+"title": "14 рассказов, 14 Непорочных",
+"theme": "ahl",
+"pages": 219,
+"mb": 1.7,
+"file": "/books/ru__14-rasskazov-14-neporochnyh.pdf",
+"by": "Хусейн Фаттахи",
+"tr": "Эльмир Афзал Ф."
+},
+{
+"id": "ru-002",
+"lang": "ru",
+"title": "Мафатих аль-джинан",
+"theme": "dua",
+"pages": 803,
+"mb": 6.22,
+"file": "/books/ru__mafatih-al-dzhinan.pdf",
+"by": "Шейх Аббас Коми",
+"tr": "Амин Рамин"
+},
+{
+"id": "ru-003",
+"lang": "ru",
+"title": "Намаз для детей",
+"theme": "fiqh",
+"pages": 52,
+"mb": 18.61,
+"file": "/books/ru__namaz-dlya-detey.pdf"
+},
+{
+"id": "ru-004",
+"lang": "ru",
+"title": "Проповеди Христа в передаче пророка ислама и Ахле Бейт",
+"theme": "ahl",
+"pages": 48,
+"mb": 1.08,
+"file": "/books/ru__propovedi-hrista-v-peredache-proroka-islama-i-ahle-beyt.pdf"
+},
+{
+"id": "ru-005",
+"lang": "ru",
+"title": "Религиозная юриспруденция и разум",
+"theme": "fiqh",
+"pages": 240,
+"mb": 2.07,
+"file": "/books/ru__religioznaya-yurisprudentsiya-i-razum.pdf",
+"by": "Абулькасим Алидуст",
+"tr": "Юсиф Агаеф"
+},
+{
+"id": "ru-006",
+"lang": "ru",
+"title": "Репетиторство: фарси по-русски",
+"theme": "lang",
+"pages": 72,
+"mb": 1.15,
+"file": "/books/ru__repetitorstvo-farsi-po-russkom-yazyku.pdf"
+},
+{
+"id": "ru-007",
+"lang": "ru",
+"title": "Самоучитель по чтению Священного Корана",
+"theme": "quran",
+"pages": 100,
+"mb": 29.46,
+"file": "/books/ru__samouchitel-po-chteniyu-svyaschennogo-korana.pdf",
+"by": "Назим Зейналов"
+},
+{
+"id": "ru-008",
+"lang": "ru",
+"title": "Тафсир «Аль-Мизан». Том 1",
+"theme": "quran",
+"pages": 625,
+"mb": 4.22,
+"file": "/books/ru__tafsir-al-mizan-tom-i.pdf",
+"by": "Мухаммад Хусайн Табатабаи",
+"tr": "Т. Г. Черниенко"
+},
+{
+"id": "ru-009",
+"lang": "ru",
+"title": "Уроки по вероубеждению",
+"theme": "aqida",
+"pages": 133,
+"mb": 1.36,
+"file": "/books/ru__uroki-po-veroubezhdeniyu.pdf",
+"by": "Али Ширвани",
+"tr": "Амин Рамин"
+},
+{
+"id": "ru-010",
+"lang": "ru",
+"title": "История образования в исламе",
+"theme": "history",
+"pages": 256,
+"mb": 1.89,
+"file": "/books/ru__istoriya-obrazovaniya-v-islame.pdf"
+},
+{
+"id": "ru-011",
+"lang": "ru",
+"title": "Наша экономика",
+"theme": "dialog",
+"pages": 385,
+"mb": 2.69,
+"file": "/books/ru__nasha-ekonomika.pdf",
+"by": "Мухаммад Бакир ас-Садр",
+"tr": "Тарас Черниенко"
+},
+{
+"id": "ru-012",
+"lang": "ru",
+"title": "Словарь фарси-русский",
+"theme": "lang",
+"pages": 192,
+"mb": 1.08,
+"file": "/books/ru__slovar-farsi-russkiy.pdf"
+},
+{
+"id": "ru-013",
+"lang": "ru",
+"title": "Фикх образования",
+"theme": "fiqh",
+"pages": 186,
+"mb": 1.95,
+"file": "/books/ru__fikh-obrazovaniya.pdf",
+"by": "Алиреза Арафи",
+"tr": "Гузель Самара"
+},
+{
+"id": "az-014",
+"lang": "az",
+"title": "Bizim dini əqidəmiz",
+"theme": "aqida",
+"pages": 104,
+"mb": 1.83,
+"file": "/books/az__bizim-dini-eqidemiz.pdf"
+},
+{
+"id": "az-015",
+"lang": "az",
+"title": "Buxari və Müslümün səhihlərinə bir baxış",
+"theme": "dialog",
+"pages": 608,
+"mb": 3.13,
+"file": "/books/az__buxari-ve-muslumun-sehihlerine-bir-baxish.pdf"
+},
+{
+"id": "az-016",
+"lang": "az",
+"title": "Dini plüralizm",
+"theme": "dialog",
+"pages": 64,
+"mb": 0.98,
+"file": "/books/az__dini-plural-zm.pdf"
+},
+{
+"id": "az-017",
+"lang": "az",
+"title": "Dinin fəlsəfəsi",
+"theme": "aqida",
+"pages": 191,
+"mb": 2.36,
+"file": "/books/az__dinin-felsefesi.pdf"
+},
+{
+"id": "az-018",
+"lang": "az",
+"title": "Dünya dinləri ilə tanışlıq",
+"theme": "dialog",
+"pages": 192,
+"mb": 2.29,
+"file": "/books/az__dunya-dinleri-ile-tanishliq.pdf"
+},
+{
+"id": "az-019",
+"lang": "az",
+"title": "Dua və təvəssül",
+"theme": "dua",
+"pages": 120,
+"mb": 2.3,
+"file": "/books/az__dua-va-tavassul.pdf"
+},
+{
+"id": "az-020",
+"lang": "az",
+"title": "Elm və hikmət siması Quran və hədislərdə",
+"theme": "quran",
+"pages": 176,
+"mb": 2.13,
+"file": "/books/az__elm-v-hikm-t-simas-quran-v-h-disl-rd.pdf"
+},
+{
+"id": "az-021",
+"lang": "az",
+"title": "Fiqh. Ali məktəb (1166)",
+"theme": "fiqh",
+"pages": 96,
+"mb": 1.57,
+"file": "/books/az__fiqh-ali-mektebi-1166.pdf"
+},
+{
+"id": "az-022",
+"lang": "az",
+"title": "Fiqh. Ali məktəb",
+"theme": "fiqh",
+"pages": 232,
+"mb": 3.07,
+"file": "/books/az__fiqh-ali-mektebi.pdf"
+},
+{
+"id": "az-023",
+"lang": "az",
+"title": "Həyat dərsi (150 hikmətli hədis)",
+"theme": "hadith",
+"pages": 160,
+"mb": 1.12,
+"file": "/books/az__h-yat-d-rs-150-hikm-tli-h-dis.pdf"
+},
+{
+"id": "az-024",
+"lang": "az",
+"title": "Həzrəti Əli (ə) barədə 110 hədis",
+"theme": "hadith",
+"pages": 152,
+"mb": 1.32,
+"file": "/books/az__h-zr-ti-ali-baridi-110-h-dis.pdf"
+},
+{
+"id": "az-025",
+"lang": "az",
+"title": "Hicab necə və nə üçün?",
+"theme": "family",
+"pages": 128,
+"mb": 0.96,
+"file": "/books/az__hicab-nece-ve-ne-uchun.pdf"
+},
+{
+"id": "az-026",
+"lang": "az",
+"title": "Həqiqi irfan və yalan irfanlar",
+"theme": "aqida",
+"pages": 200,
+"mb": 2.05,
+"file": "/books/az__heqiqi-irfan-ve-yalan-irfanlar.pdf"
+},
+{
+"id": "az-027",
+"lang": "az",
+"title": "İmamət və canişinlik Quranda",
+"theme": "quran",
+"pages": 320,
+"mb": 6.31,
+"file": "/books/az__imamet-va-canislik-quranda.pdf"
+},
+{
+"id": "az-028",
+"lang": "az",
+"title": "İslamda ailə tərbiyəsi",
+"theme": "family",
+"pages": 96,
+"mb": 0.84,
+"file": "/books/az__islamda-aile-terbiyesi.pdf"
+},
+{
+"id": "az-029",
+"lang": "az",
+"title": "İmam Hüseyn (ə) və Aşura qiyamı",
+"theme": "ahl",
+"pages": 248,
+"mb": 1.14,
+"file": "/books/az__imam-huseyn-e-ve-ashura-qiyami.pdf"
+},
+{
+"id": "az-030",
+"lang": "az",
+"title": "İslam məzhəblərilə tanışlıq",
+"theme": "dialog",
+"pages": 184,
+"mb": 1.78,
+"file": "/books/az__islam-mezheblerile-tanishliq.pdf"
+},
+{
+"id": "az-031",
+"lang": "az",
+"title": "İslamda insan haqları",
+"theme": "dialog",
+"pages": 152,
+"mb": 1.54,
+"file": "/books/az__islamda-insan-haqlari.pdf"
+},
+{
+"id": "az-032",
+"lang": "az",
+"title": "Məhdəviyyətə dair",
+"theme": "ahl",
+"pages": 144,
+"mb": 1.34,
+"file": "/books/az__m-hd-v-yy-t-d-aloqu.pdf"
+},
+{
+"id": "az-033",
+"lang": "az",
+"title": "Müzakirələr",
+"theme": "dialog",
+"pages": 312,
+"mb": 1.56,
+"file": "/books/az__muzakireler.pdf"
+},
+{
+"id": "az-034",
+"lang": "az",
+"title": "Məhdəviyyət və qloballaşdırma",
+"theme": "ahl",
+"pages": 48,
+"mb": 0.35,
+"file": "/books/az__mehdeviyyet-pdf.pdf",
+"by": "Əliəsğər Rizvani",
+"tr": "Cəmaləddin Şükürov"
+},
+{
+"id": "az-035",
+"lang": "az",
+"title": "Nəhcül-fəsahə",
+"theme": "hadith",
+"pages": 784,
+"mb": 3.85,
+"file": "/books/az__nehcul-fesahe.pdf"
+},
+{
+"id": "az-036",
+"lang": "az",
+"title": "Ömrün meyvəsi",
+"theme": "ethics",
+"pages": 272,
+"mb": 1.52,
+"file": "/books/az__omrun-meyvesi.pdf"
+},
+{
+"id": "az-037",
+"lang": "az",
+"title": "Quran və müasir tələblər",
+"theme": "quran",
+"pages": 312,
+"mb": 3.11,
+"file": "/books/az__quran-ve-muasir-telebler.pdf"
+},
+{
+"id": "az-038",
+"lang": "az",
+"title": "Quranda “İmamət” ayələri",
+"theme": "quran",
+"pages": 407,
+"mb": 3.39,
+"file": "/books/az__quranda-imamet-ayeleri.pdf"
+},
+{
+"id": "az-039",
+"lang": "az",
+"title": "Qurani-Kərimdə ibrətamiz məsəllər",
+"theme": "quran",
+"pages": 232,
+"mb": 2.15,
+"file": "/books/az__qurani-kerimde-ibretamiz-meseller.pdf"
+},
+{
+"id": "az-040",
+"lang": "az",
+"title": "Qadınların hikmətnaməsi",
+"theme": "family",
+"pages": 191,
+"mb": 51.51,
+"file": "/books/az__qadinlarin-hikmetnamesi.pdf"
+},
+{
+"id": "az-041",
+"lang": "az",
+"title": "Qurani-Kərim olduğu kimi",
+"theme": "quran",
+"pages": 88,
+"mb": 1.99,
+"file": "/books/az__qurani-kerim-oldugu-kimi.pdf"
+},
+{
+"id": "az-042",
+"lang": "az",
+"title": "Şəfaət",
+"theme": "aqida",
+"pages": 176,
+"mb": 1.08,
+"file": "/books/az__shefaet.pdf"
+},
+{
+"id": "az-043",
+"lang": "az",
+"title": "Tövhid və ilahi ədalət mövzusunda suallar və cavablar",
+"theme": "aqida",
+"pages": 200,
+"mb": 1.98,
+"file": "/books/az__tovhid-ve-ilahi-edalet-movzusundasuallar-ve-cavablar.pdf"
+},
+{
+"id": "az-044",
+"lang": "az",
+"title": "Tale, yaxud qəzavü-qədər",
+"theme": "aqida",
+"pages": 120,
+"mb": 0.78,
+"file": "/books/az__tale-yaxud-qezavu-qeder.pdf"
+},
+{
+"id": "az-045",
+"lang": "az",
+"title": "Tövhid və ziyarət",
+"theme": "aqida",
+"pages": 256,
+"mb": 2.08,
+"file": "/books/az__tovhid-ve-ziyaret.pdf"
+},
+{
+"id": "az-046",
+"lang": "az",
+"title": "İslamda qadın hüquq sistemi",
+"theme": "family",
+"pages": 352,
+"mb": 2.47,
+"file": "/books/az__tedqiqat-shobesi.pdf",
+"by": "Mürtəza Mütəhhəri",
+"tr": "Mərdan Zalov"
+},
+{
+"id": "az-047",
+"lang": "az",
+"title": "Xəsaisü-Nisai: Əmirəl-Möminin Əlinin (ə) xüsusiyyətləri",
+"theme": "hadith",
+"pages": 168,
+"mb": 1.19,
+"file": "/books/az__xesaisu-nisai-emirel-mominin.pdf",
+"by": "Əhməd ibn Şüeyb Nisai",
+"tr": "Cəbrayıl Abıyev"
+},
+{
+"id": "az-048",
+"lang": "az",
+"title": "Yəhudilik, Xristianlıq və İslam (Müqayisəli araşdırma)",
+"theme": "dialog",
+"pages": 304,
+"mb": 1.85,
+"file": "/books/az__yehudilik-xristianliq-ve-islam-muqayiseli-arashdirma.pdf"
+},
+{
+"id": "az-049",
+"lang": "az",
+"title": "Əxlaq sayəsində sağlam həyat",
+"theme": "ethics",
+"pages": 167,
+"mb": 1.58,
+"file": "/books/az__axlaq-say-sind-sa-lam-h-yat.pdf"
+},
+{
+"id": "az-050",
+"lang": "az",
+"title": "Əql, iman və insanşünaslıq",
+"theme": "aqida",
+"pages": 120,
+"mb": 1.35,
+"file": "/books/az__iman-ve-insansunaliq.pdf"
+},
+{
+"id": "az-051",
+"lang": "az",
+"title": "İslam ümmətinin məsumları",
+"theme": "ahl",
+"pages": 162,
+"mb": 1.01,
+"file": "/books/az__islam-umetinin-masumlari.pdf",
+"by": "İlqar İsmayılzadə"
+},
+{
+"id": "az-052",
+"lang": "az",
+"title": "İslam və xristianlıq",
+"theme": "dialog",
+"pages": 225,
+"mb": 1.09,
+"file": "/books/az__islam-va-xristianliq.pdf"
+},
+{
+"id": "az-053",
+"lang": "az",
+"title": "Məsum imamların həyatı",
+"theme": "ahl",
+"pages": 488,
+"mb": 3.53,
+"file": "/books/az__masum-imamlarin-hayati.pdf"
+},
+{
+"id": "az-054",
+"lang": "az",
+"title": "İslam Peyğəmbəri Həzrəti Məhəmmədin həyatı",
+"theme": "history",
+"pages": 384,
+"mb": 3.04,
+"file": "/books/az__peygemernin-hayati.pdf"
+},
+{
+"id": "az-055",
+"lang": "az",
+"title": "Quran və Əhli-beyt baxışından əzəmətli İslam Peyğəmbəri",
+"theme": "ahl",
+"pages": 184,
+"mb": 1.67,
+"file": "/books/az__quran-ve-ahlibeyt-bahisinnan.pdf"
+},
+{
+"id": "az-056",
+"lang": "az",
+"title": "Xilaskar",
+"theme": "ahl",
+"pages": 248,
+"mb": 1.59,
+"file": "/books/az__xilaskar.pdf"
+},
+{
+"id": "az-057",
+"lang": "az",
+"title": "Əxlaq qaydaları",
+"theme": "ethics",
+"pages": 280,
+"mb": 1.41,
+"file": "/books/az__exlaq-qaydalari.pdf"
+},
+{
+"id": "az-058",
+"lang": "az",
+"title": "Əhli-beyt (ə) Quran və hədislərdə",
+"theme": "ahl",
+"pages": 720,
+"mb": 4.36,
+"file": "/books/az__ehli-beyt-e-quran-ve-hedislerde.pdf"
+},
+{
+"id": "uz-059",
+"lang": "uz",
+"title": "Ғадийр воқеаси тарихи Қуръон ва суннат нигоҳидан",
+"theme": "ahl",
+"pages": 340,
+"mb": 2.78,
+"file": "/books/uz__adiyr-vo-easi-tarihi-uron-va-sunnat-nigo-idan.pdf"
+},
+{
+"id": "uz-060",
+"lang": "uz",
+"title": "Қуръонда эътиқод асосларини ўрганамиз (эллик дарс)",
+"theme": "quran",
+"pages": 312,
+"mb": 2.48,
+"file": "/books/uz__uronda-etiqod-asoslarini-urganamiz-ellik-dars.pdf"
+},
+{
+"id": "uz-061",
+"lang": "uz",
+"title": "Қуръони Карим маъноларини ўрганиш дарслиги, 2-жилд",
+"theme": "quran",
+"pages": 248,
+"mb": 2.09,
+"file": "/books/uz__uroni-karim-manolarini-urganish-darsligi-2zhild.pdf"
+},
+{
+"id": "uz-062",
+"lang": "uz",
+"title": "Қуръони Карим маъноларини ўрганиш дарслиги",
+"theme": "quran",
+"pages": 128,
+"mb": 0.73,
+"file": "/books/uz__uroni-karim-manolarini-urganish-darsligi.pdf"
+},
+{
+"id": "tj-063",
+"lang": "tj",
+"title": "Нахдж аль-Балага",
+"theme": "hadith",
+"pages": 656,
+"mb": 9.27,
+"file": "/books/tj__nahdzh-al-balaga.pdf"
+},
+{
+"id": "tj-064",
+"lang": "tj",
+"title": "Толкование суры «Аль-Фуркан»",
+"theme": "quran",
+"pages": 169,
+"mb": 0.99,
+"file": "/books/tj__tolkovanie-sury-al-furkan.pdf"
+},
+{
+"id": "tj-065",
+"lang": "tj",
+"title": "Дружба в Коране и Сунне",
+"theme": "ethics",
+"pages": 408,
+"mb": 2.55,
+"file": "/books/tj__druzhba-v-korane-i-sunne.pdf"
+},
+{
+"id": "tj-066",
+"lang": "tj",
+"title": "Толкование суры «Ан-Нур»",
+"theme": "quran",
+"pages": 176,
+"mb": 0.74,
+"file": "/books/tj__tolkovanie-sury-an-nur.pdf"
+},
+{
+"id": "tj-067",
+"lang": "tj",
+"title": "Захра (с.а.) — лучшая женщина миров",
+"theme": "ahl",
+"pages": 144,
+"mb": 0.65,
+"file": "/books/tj__zahra-s-a-luchshaya-zhenschina-mirov.pdf"
+},
+{
+"id": "tj-068",
+"lang": "tj",
+"title": "Избранное из «Тухаф аль-Укуль»",
+"theme": "hadith",
+"pages": 80,
+"mb": 0.49,
+"file": "/books/tj__izbrannoe-iz-tuhaf-al-ukul.pdf"
+},
+{
+"id": "tj-069",
+"lang": "tj",
+"title": "Избранное из «Шихаб аль-Ахбар»",
+"theme": "hadith",
+"pages": 71,
+"mb": 0.62,
+"file": "/books/tj__izbrannoe-iz-shihab-al-ahbar.pdf"
+},
+{
+"id": "tj-070",
+"lang": "tj",
+"title": "Избранное из «Гурар аль-Хикам»",
+"theme": "hadith",
+"pages": 95,
+"mb": 0.86,
+"file": "/books/tj__izbrannoe-iz-gurar-al-hikam.pdf"
+},
+{
+"id": "tj-071",
+"lang": "tj",
+"title": "Жемчужина творения",
+"theme": "aqida",
+"pages": 192,
+"mb": 1.07,
+"file": "/books/tj__zhemchuzhina-tvoreniya.pdf"
+},
+{
+"id": "tj-072",
+"lang": "tj",
+"title": "История ислама",
+"theme": "history",
+"pages": 352,
+"mb": 1.76,
+"file": "/books/tj__istoriya-islama.pdf"
+},
+{
+"id": "tj-073",
+"lang": "tj",
+"title": "Избранное из «Мизан аль-Хикма» — Том 1",
+"theme": "hadith",
+"pages": 464,
+"mb": 2.37,
+"file": "/books/tj__izbrannoe-iz-mizan-al-hikma-tom-1.pdf"
+},
+{
+"id": "tj-074",
+"lang": "tj",
+"title": "Избранное из «Мизан аль-Хикма» — Том 2",
+"theme": "hadith",
+"pages": 464,
+"mb": 2.35,
+"file": "/books/tj__izbrannoe-iz-mizan-al-hikma-tom-2.pdf"
+},
+{
+"id": "tj-075",
+"lang": "tj",
+"title": "Избранное из «Мизан аль-Хикма» — Том 3",
+"theme": "hadith",
+"pages": 464,
+"mb": 2.39,
+"file": "/books/tj__izbrannoe-iz-mizan-al-hikma-tom-3.pdf"
+},
+{
+"id": "tj-076",
+"lang": "tj",
+"title": "Избранное из «Мизан аль-Хикма» — Том 4",
+"theme": "hadith",
+"pages": 464,
+"mb": 2.45,
+"file": "/books/tj__izbrannoe-iz-mizan-al-hikma-tom-4.pdf"
+},
+{
+"id": "tj-077",
+"lang": "tj",
+"title": "Рассказ о Кербеле",
+"theme": "ahl",
+"pages": 408,
+"mb": 2.07,
+"file": "/books/tj__rasskaz-o-kerbele.pdf"
+},
+{
+"id": "tj-078",
+"lang": "tj",
+"title": "Притчи",
+"theme": "ethics",
+"pages": 112,
+"mb": 0.66,
+"file": "/books/tj__pritchi.pdf"
+},
+{
+"id": "tj-079",
+"lang": "tj",
+"title": "Толкование сур «Ясин, Ар-Рахман, Аль-Мульк»",
+"theme": "quran",
+"pages": 355,
+"mb": 1.62,
+"file": "/books/tj__tolkovanie-sur-yasin-ar-rahman-al-mulk.pdf"
+},
+{
+"id": "tj-080",
+"lang": "tj",
+"title": "Имам Али (а) и его последователи",
+"theme": "ahl",
+"pages": 176,
+"mb": 0.93,
+"file": "/books/tj__imam-ali-a-i-ego-posledovateli.pdf"
+},
+{
+"id": "tj-081",
+"lang": "tj",
+"title": "Исламские предписания",
+"theme": "fiqh",
+"pages": 216,
+"mb": 1.25,
+"file": "/books/tj__islamskie-predpisaniya.pdf"
+},
+{
+"id": "tj-082",
+"lang": "tj",
+"title": "Знакомство с лидерами салафитов и ваххабитов",
+"theme": "dialog",
+"pages": 424,
+"mb": 2.36,
+"file": "/books/tj__znakomstvo-s-liderami-salafitov-i-vahhabitov.pdf"
+},
+{
+"id": "tj-083",
+"lang": "tj",
+"title": "Толкование суры «Аль-Худжурат»",
+"theme": "quran",
+"pages": 112,
+"mb": 0.6,
+"file": "/books/tj__tolkovanie-sury-al-hudzhurat.pdf"
+},
+{
+"id": "tj-084",
+"lang": "tj",
+"title": "Толкование суры «Лукман»",
+"theme": "quran",
+"pages": 120,
+"mb": 0.68,
+"file": "/books/tj__tolkovanie-sury-lukman.pdf"
+},
+{
+"id": "tj-085",
+"lang": "tj",
+"title": "Толкование суры «Ясин»",
+"theme": "quran",
+"pages": 96,
+"mb": 0.67,
+"file": "/books/tj__tolkovanie-sury-yasin.pdf"
+},
+{
+"id": "tj-086",
+"lang": "tj",
+"title": "Отец, мать, учитель — воспитайте меня хорошо",
+"theme": "family",
+"pages": 168,
+"mb": 0.94,
+"file": "/books/tj__otets-mat-uchitel-vospitayte-menya-horosho.pdf"
+},
+{
+"id": "tj-087",
+"lang": "tj",
+"title": "Беседы об исламе",
+"theme": "aqida",
+"pages": 264,
+"mb": 1.06,
+"file": "/books/tj__besedy-ob-islame.pdf"
+},
+{
+"id": "tj-088",
+"lang": "tj",
+"title": "Толкование суры «Мухаммад»",
+"theme": "quran",
+"pages": 72,
+"mb": 1.72,
+"file": "/books/tj__tolkovanie-sury-muhammad.pdf"
+},
+{
+"id": "tj-089",
+"lang": "tj",
+"title": "История величайшего Пророка (с)",
+"theme": "history",
+"pages": 248,
+"mb": 3.43,
+"file": "/books/tj__istoriya-velichayshego-proroka-s.pdf"
+},
+{
+"id": "tj-090",
+"lang": "tj",
+"title": "Положение отца и матери",
+"theme": "family",
+"pages": 48,
+"mb": 0.69,
+"file": "/books/tj__polozhenie-ottsa-i-materi.pdf"
+},
+{
+"id": "tj-091",
+"lang": "tj",
+"title": "Положение Священного Корана",
+"theme": "quran",
+"pages": 48,
+"mb": 1.29,
+"file": "/books/tj__polozhenie-svyaschennogo-korana.pdf"
+},
+{
+"id": "tj-092",
+"lang": "tj",
+"title": "Запрет вина",
+"theme": "fiqh",
+"pages": 50,
+"mb": 1.15,
+"file": "/books/tj__zapret-vina.pdf"
+},
+{
+"id": "tj-093",
+"lang": "tj",
+"title": "Достоинство милостыни",
+"theme": "ethics",
+"pages": 48,
+"mb": 0.83,
+"file": "/books/tj__dostoinstvo-milostyni.pdf"
+},
+{
+"id": "tj-094",
+"lang": "tj",
+"title": "Сорок хадисов Пророка (Арбаин)",
+"theme": "hadith",
+"pages": 48,
+"mb": 1.37,
+"file": "/books/tj__sorok-hadisov-proroka-arbain.pdf"
+},
+{
+"id": "tj-095",
+"lang": "tj",
+"title": "Положение намаза",
+"theme": "fiqh",
+"pages": 48,
+"mb": 0.63,
+"file": "/books/tj__polozhenie-namaza.pdf"
+},
+{
+"id": "tj-096",
+"lang": "tj",
+"title": "Мудрые изречения для молодёжи",
+"theme": "hadith",
+"pages": 327,
+"mb": 1.76,
+"file": "/books/tj__mudrye-izrecheniya-dlya-molodezhi.pdf"
+},
+{
+"id": "tj-097",
+"lang": "tj",
+"title": "Мудрые изречения для детей",
+"theme": "kids",
+"pages": 231,
+"mb": 1.22,
+"file": "/books/tj__mudrye-izrecheniya-dlya-detey.pdf"
+},
+{
+"id": "tj-098",
+"lang": "tj",
+"title": "Толкование суры «Аль-Анкабут»",
+"theme": "quran",
+"pages": 112,
+"mb": 0.69,
+"file": "/books/tj__tolkovanie-sury-al-ankabut.pdf"
+},
+{
+"id": "tj-099",
+"lang": "tj",
+"title": "Взгляд на христианство и ответы на сомнения",
+"theme": "dialog",
+"pages": 288,
+"mb": 1.47,
+"file": "/books/tj__vzglyad-na-hristianstvo-i-otvety-na-somneniya.pdf"
+},
+{
+"id": "tj-100",
+"lang": "tj",
+"title": "Битва истины и лжи",
+"theme": "aqida",
+"pages": 104,
+"mb": 1.58,
+"file": "/books/tj__bitva-istiny-i-lzhi.pdf"
+},
+{
+"id": "tj-101",
+"lang": "tj",
+"title": "Экономическая система в исламе",
+"theme": "dialog",
+"pages": 200,
+"mb": 1.99,
+"file": "/books/tj__ekonomicheskaya-sistema-v-islame.pdf"
+},
+{
+"id": "tj-102",
+"lang": "tj",
+"title": "Ответственность родителей перед детьми",
+"theme": "family",
+"pages": 144,
+"mb": 0.9,
+"file": "/books/tj__otvetstvennost-roditeley-pered-detmi.pdf"
+},
+{
+"id": "tj-103",
+"lang": "tj",
+"title": "Священный Коран (перевод)",
+"theme": "quran",
+"pages": 1224,
+"mb": 36.58,
+"file": "/books/tj__svyaschennyy-koran-perevod.pdf"
+},
+{
+"id": "tj-104",
+"lang": "tj",
+"title": "Цели восстания Имама Хусейна (а)",
+"theme": "ahl",
+"pages": 80,
+"mb": 1.32,
+"file": "/books/tj__tseli-vosstaniya-imama-huseyna-a.pdf"
+},
+{
+"id": "tj-105",
+"lang": "tj",
+"title": "Совершенный человек",
+"theme": "aqida",
+"pages": 328,
+"mb": 3.23,
+"file": "/books/tj__sovershennyy-chelovek.pdf"
+},
+{
+"id": "tj-106",
+"lang": "tj",
+"title": "Критика книги «Мировоззрение будущего»",
+"theme": "dialog",
+"pages": 57,
+"mb": 1.11,
+"file": "/books/tj__kritika-knigi-mirovozzrenie-buduschego.pdf"
+},
+{
+"id": "tj-107",
+"lang": "tj",
+"title": "Управление государством: взгляд имама Али (а)",
+"theme": "ahl",
+"pages": 152,
+"mb": 1.29,
+"file": "/books/tj__upravlenie-gosudarstvom-vzglyad-imama-ali-a.pdf"
+},
+{
+"id": "tj-108",
+"lang": "tj",
+"title": "Хорошие рассказы для хороших детей — Том 1",
+"theme": "kids",
+"pages": 118,
+"mb": 1.2,
+"file": "/books/tj__horoshie-rasskazy-dlya-horoshih-detey-tom-1.pdf"
+},
+{
+"id": "tj-109",
+"lang": "tj",
+"title": "Хорошие рассказы для хороших детей — Том 2",
+"theme": "kids",
+"pages": 144,
+"mb": 1.29,
+"file": "/books/tj__horoshie-rasskazy-dlya-horoshih-detey-tom-2.pdf"
+},
+{
+"id": "tj-110",
+"lang": "tj",
+"title": "Хорошие рассказы для хороших детей — Том 5",
+"theme": "kids",
+"pages": 158,
+"mb": 1.33,
+"file": "/books/tj__horoshie-rasskazy-dlya-horoshih-detey-tom-5.pdf"
+},
+{
+"id": "tj-111",
+"lang": "tj",
+"title": "Хорошие рассказы для хороших детей — Том 6",
+"theme": "kids",
+"pages": 238,
+"mb": 1.62,
+"file": "/books/tj__horoshie-rasskazy-dlya-horoshih-detey-tom-6.pdf"
+},
+{
+"id": "tj-112",
+"lang": "tj",
+"title": "Хорошие рассказы для хороших детей. Рассказы шейха Аттара",
+"theme": "kids",
+"pages": 150,
+"mb": 1.32,
+"file": "/books/tj__nba01-j6.pdf"
+},
+{
+"id": "tj-113",
+"lang": "tj",
+"title": "Толкование «Мубин» — Том 1",
+"theme": "quran",
+"pages": 1270,
+"mb": 20.92,
+"file": "/books/tj__tolkovanie-mubin-tom-1.pdf"
+},
+{
+"id": "tj-114",
+"lang": "tj",
+"title": "Толкование «Мубин» — Том 2",
+"theme": "quran",
+"pages": 1110,
+"mb": 17.45,
+"file": "/books/tj__tolkovanie-mubin-tom-2.pdf"
+},
+{
+"id": "tj-115",
+"lang": "tj",
+"title": "Востоковедение и исламоведение западных учёных",
+"theme": "dialog",
+"pages": 488,
+"mb": 4.69,
+"file": "/books/tj__vostokovedenie-i-islamovedenie-zapadnyh-uchenyh.pdf"
+},
+{
+"id": "tj-116",
+"lang": "tj",
+"title": "Ахль аль-Байт (а) и ответ салафитам",
+"theme": "ahl",
+"pages": 616,
+"mb": 3.39,
+"file": "/books/tj__ahl-al-bayt-a-i-otvet-salafitam.pdf"
+},
+{
+"id": "tj-117",
+"lang": "tj",
+"title": "Итоги сомнений о бытии в антропологии",
+"theme": "aqida",
+"pages": 295,
+"mb": 1.44,
+"file": "/books/tj__itogi-somneniy-o-bytii-v-antropologii.pdf"
+},
+{
+"id": "tj-118",
+"lang": "tj",
+"title": "Качества божественного учёного в Коране и хадисах",
+"theme": "quran",
+"pages": 121,
+"mb": 1.05,
+"file": "/books/tj__kachestva-bozhestvennogo-uchenogo-v-korane-i-hadisah.pdf"
+},
+{
+"id": "tj-119",
+"lang": "tj",
+"title": "Этическое воспитание",
+"theme": "ethics",
+"pages": 161,
+"mb": 1.03,
+"file": "/books/tj__eticheskoe-vospitanie.pdf"
+},
+{
+"id": "tj-120",
+"lang": "tj",
+"title": "Заветы Пророка (с) дочерям и женщинам",
+"theme": "ethics",
+"pages": 76,
+"mb": 0.56,
+"file": "/books/tj__zavety-proroka-s-docheryam-i-zhenschinam.pdf"
+},
+{
+"id": "tj-121",
+"lang": "tj",
+"title": "Ахль аль-Байт (а) в Коране и хадисах",
+"theme": "ahl",
+"pages": 848,
+"mb": 4.49,
+"file": "/books/tj__ahl-al-bayt-a-v-korane-i-hadisah.pdf"
+},
+{
+"id": "tj-122",
+"lang": "tj",
+"title": "Сунан ан-Наби — обычаи Пророка (с)",
+"theme": "hadith",
+"pages": 183,
+"mb": 1.79,
+"file": "/books/tj__sunan-an-nabi-obychai-proroka-s.pdf"
+},
+{
+"id": "tj-123",
+"lang": "tj",
+"title": "Вопрос хиджаба",
+"theme": "family",
+"pages": 247,
+"mb": 1.55,
+"file": "/books/tj__vopros-hidzhaba.pdf"
+},
+{
+"id": "tj-124",
+"lang": "tj",
+"title": "Мир и вечная жизнь: взгляд Корана и хадисов",
+"theme": "quran",
+"pages": 495,
+"mb": 2.24,
+"file": "/books/tj__mir-i-vechnaya-zhizn-vzglyad-korana-i-hadisov.pdf"
+},
+{
+"id": "tj-125",
+"lang": "tj",
+"title": "Луч исследования — Том 1",
+"theme": "dialog",
+"pages": 312,
+"mb": 1.4,
+"file": "/books/tj__luch-issledovaniya-tom-1.pdf"
+},
+{
+"id": "tj-126",
+"lang": "tj",
+"title": "Мудрые изречения величайшего Пророка (с) — Том 1",
+"theme": "hadith",
+"pages": 560,
+"mb": 2.71,
+"file": "/books/tj__mudrye-izrecheniya-velichayshego-proroka-s-tom-1.pdf"
+},
+{
+"id": "tj-127",
+"lang": "tj",
+"title": "Мудрые изречения величайшего Пророка (с) — Том 2",
+"theme": "hadith",
+"pages": 823,
+"mb": 3.31,
+"file": "/books/tj__mudrye-izrecheniya-velichayshego-proroka-s-tom-2.pdf"
+},
+{
+"id": "tj-128",
+"lang": "tj",
+"title": "Мудрые изречения Лукмана (а)",
+"theme": "hadith",
+"pages": 200,
+"mb": 1.85,
+"file": "/books/tj__mudrye-izrecheniya-lukmana-a.pdf"
+},
+{
+"id": "tj-129",
+"lang": "tj",
+"title": "Укрепление семьи: взгляд Корана и хадисов",
+"theme": "family",
+"pages": 272,
+"mb": 5.93,
+"file": "/books/tj__ukreplenie-semi-vzglyad-korana-i-hadisov.pdf"
+},
+{
+"id": "tj-130",
+"lang": "tj",
+"title": "Толкование сорока хадисов о богопознании",
+"theme": "hadith",
+"pages": 128,
+"mb": 0.82,
+"file": "/books/tj__tolkovanie-soroka-hadisov-o-bogopoznanii.pdf"
+},
+{
+"id": "tj-131",
+"lang": "tj",
+"title": "Положение женщины в преданиях",
+"theme": "hadith",
+"pages": 56,
+"mb": 0.42,
+"file": "/books/tj__polozhenie-zhenschiny-v-predaniyah.pdf"
+},
+{
+"id": "tj-132",
+"lang": "tj",
+"title": "Положение и статус брака",
+"theme": "family",
+"pages": 56,
+"mb": 0.4,
+"file": "/books/tj__polozhenie-i-status-braka.pdf"
+},
+{
+"id": "tj-133",
+"lang": "tj",
+"title": "Ахль аль-Байт (а) с точки зрения имама Абу Ханифы",
+"theme": "ahl",
+"pages": 295,
+"mb": 2.4,
+"file": "/books/tj__ahl-al-bayt-a-s-tochki-zreniya-imama-abu-hanify.pdf"
+},
+{
+"id": "tj-134",
+"lang": "tj",
+"title": "Хиджаб и ответы на сомнения о нём",
+"theme": "family",
+"pages": 184,
+"mb": 12.97,
+"file": "/books/tj__hidzhab-i-otvety-na-somneniya-o-nem.pdf"
+}
+]

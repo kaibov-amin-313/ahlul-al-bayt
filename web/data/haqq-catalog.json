@@ -1,0 +1,1284 @@
+{
+  "version": 1,
+  "note": "Реестр корпуса Haqq. A — Thaqalayn (CC BY 4.0, только арабский и оценки); B — OpenITI (CC BY-NC-SA 4.0: только некоммерческий сайт, атрибуция, та же лицензия); N — классика без найденного открытого текста; C — нужно разрешение; D — исключено (не имамитское/не первоисточник).",
+  "licenses": {
+    "thaqalayn": {
+      "name": "CC BY 4.0",
+      "credit": "Thaqalayn (Stichting Thaqalayn)",
+      "url": "https://thaqalayn.net"
+    },
+    "openiti": {
+      "name": "CC BY-NC-SA 4.0",
+      "credit": "OpenITI (Open Islamicate Texts Initiative)",
+      "url": "https://openiti.org",
+      "cite": "Nigst, Romanov, Savant et al., OpenITI corpus"
+    }
+  },
+  "books": [
+    {
+      "key": "kafi",
+      "tier": "A",
+      "title": "Аль-Кафи",
+      "author": "аль-Кулейни",
+      "died_ah": 329,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Al-Kafi"
+    },
+    {
+      "key": "faqih",
+      "tier": "A",
+      "title": "Ман ля яхдуруху аль-факих",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Man-La-Yahduruh"
+    },
+    {
+      "key": "tahdhib-1-4",
+      "tier": "A",
+      "title": "Тахзиб аль-ахкам, т. 1–4",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Tahdhib-al-Ahkam"
+    },
+    {
+      "key": "uyun",
+      "tier": "A",
+      "title": "Уюн ахбар ар-Рида",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Uyun-akhbar"
+    },
+    {
+      "key": "khisal",
+      "tier": "A",
+      "title": "Аль-Хисаль",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Al-Khisal"
+    },
+    {
+      "key": "maani",
+      "tier": "A",
+      "title": "Маани аль-ахбар",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Maani-al-Akhbar"
+    },
+    {
+      "key": "tawhid",
+      "tier": "A",
+      "title": "Ат-Таухид",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Al-Tawhid"
+    },
+    {
+      "key": "thawab",
+      "tier": "A",
+      "title": "Сауаб аль-амаль ва икаб аль-амаль",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Thawab-al-Amal"
+    },
+    {
+      "key": "kamal",
+      "tier": "A",
+      "title": "Камаль ад-дин",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Kamal-al-Din"
+    },
+    {
+      "key": "amali-saduq",
+      "tier": "A",
+      "title": "Аль-Амали",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Al-Amali-Saduq"
+    },
+    {
+      "key": "amali-mufid",
+      "tier": "A",
+      "title": "Аль-Амали",
+      "author": "шейх аль-Муфид",
+      "died_ah": 413,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Al-Amali-Mufid"
+    },
+    {
+      "key": "ghayba-numani",
+      "tier": "A",
+      "title": "Китаб аль-гайба",
+      "author": "ан-Нумани",
+      "died_ah": 360,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Kitab-al-Ghayba-Numani"
+    },
+    {
+      "key": "ghayba-tusi",
+      "tier": "A",
+      "title": "Китаб аль-гайба",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Kitab-al-Ghayba-Tusi"
+    },
+    {
+      "key": "kamil",
+      "tier": "A",
+      "title": "Камиль аз-зиярат",
+      "author": "Ибн Кулавейх",
+      "died_ah": 368,
+      "category": "dua",
+      "source": "thaqalayn",
+      "thaq_prefix": "Kamil-al-Ziyarat"
+    },
+    {
+      "key": "zuhd",
+      "tier": "A",
+      "title": "Китаб аз-зухд",
+      "author": "Хусейн ибн Саид аль-Ахвази",
+      "died_ah": 250,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Kitab-al-Zuhd"
+    },
+    {
+      "key": "mumin",
+      "tier": "A",
+      "title": "Китаб аль-мумин",
+      "author": "Хусейн ибн Саид аль-Ахвази",
+      "died_ah": 250,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Kitab-al-Mumin"
+    },
+    {
+      "key": "sifat",
+      "tier": "A",
+      "title": "Сифат аш-шиа",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Sifat-al-Shia"
+    },
+    {
+      "key": "fadail-shia",
+      "tier": "A",
+      "title": "Фадаиль аш-шиа",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Fadail-al-Shia"
+    },
+    {
+      "key": "fadail-ashhur",
+      "tier": "A",
+      "title": "Фадаиль аль-ашхур ас-саляса",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Fadail-al-Ashhur"
+    },
+    {
+      "key": "imama",
+      "tier": "A",
+      "title": "Аль-имама ва-т-табсира",
+      "author": "Ибн Бабавейх (отец)",
+      "died_ah": 329,
+      "category": "hadith",
+      "source": "thaqalayn",
+      "thaq_prefix": "Al-Imama"
+    },
+    {
+      "key": "huquq",
+      "tier": "A",
+      "title": "Рисалят аль-хукук",
+      "author": "имам Зейн аль-Абидин",
+      "died_ah": 95,
+      "category": "dua",
+      "source": "thaqalayn",
+      "thaq_prefix": "Risalat-al-Huquq"
+    },
+    {
+      "key": "nahj",
+      "tier": "A",
+      "title": "Нахдж аль-балага",
+      "author": "аш-Шариф ар-Ради",
+      "died_ah": 406,
+      "category": "nahj",
+      "source": "thaqalayn",
+      "thaq_prefix": "Nahj-al-Balagha"
+    },
+    {
+      "key": "tahdhib",
+      "tier": "B",
+      "title": "Тахзиб аль-ахкам, т. 5–10",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.TahdhibAhkam/0460ShaykhTusi.TahdhibAhkam.Shia001161Vols-ara1.completed",
+        "tokens": 936893
+      },
+      "volumes": [
+        5,
+        10
+      ],
+      "end": "شرح مشيخة تهذيب الأحكام تأليف"
+    },
+    {
+      "key": "istibsar",
+      "tier": "B",
+      "title": "Аль-истибсар",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.Istibsar.Shia001157Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.Istibsar/0460ShaykhTusi.Istibsar.Shia001157Vols-ara1.completed",
+        "tokens": 371733
+      }
+    },
+    {
+      "key": "wasail",
+      "tier": "B",
+      "title": "Васаиль аш-шиа",
+      "author": "аль-Хурр аль-Амили",
+      "died_ah": 1104,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1104IbnHasanHurrCamili.WasailShica.Shia001217Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1125AH/master/data/1104IbnHasanHurrCamili/1104IbnHasanHurrCamili.WasailShica/1104IbnHasanHurrCamili.WasailShica.Shia001217Vols-ara1",
+        "tokens": 2401270
+      }
+    },
+    {
+      "key": "mustadrak",
+      "tier": "B",
+      "title": "Мустадрак аль-васаиль",
+      "author": "ан-Нури ат-Табарси",
+      "died_ah": 1320,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1320NuriTabarsi.MustadrakWasail.Shia001237Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1325AH/master/data/1320NuriTabarsi/1320NuriTabarsi.MustadrakWasail/1320NuriTabarsi.MustadrakWasail.Shia001237Vols-ara1.mARkdown",
+        "tokens": 1431425
+      }
+    },
+    {
+      "key": "basair",
+      "tier": "B",
+      "title": "Басаир ад-дараджат",
+      "author": "ас-Саффар аль-Кумми",
+      "died_ah": 290,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0290IbnHasanSaffar.BasairDarajat.Shia001117-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0300AH/master/data/0290IbnHasanSaffar/0290IbnHasanSaffar.BasairDarajat/0290IbnHasanSaffar.BasairDarajat.Shia001117-ara1",
+        "tokens": 152463
+      },
+      "start": "1 باب (في العلم ان طلبه فريضة"
+    },
+    {
+      "key": "mahasin",
+      "tier": "B",
+      "title": "Аль-махасин",
+      "author": "аль-Барки",
+      "died_ah": 274,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0274AhmadBarqi.Mahasin.Shia001115Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0275AH/master/data/0274AhmadBarqi/0274AhmadBarqi.Mahasin/0274AhmadBarqi.Mahasin.Shia001115Vols-ara1",
+        "tokens": 240468
+      },
+      "start": "كتاب القرائن وفيه من الأبواب"
+    },
+    {
+      "key": "qurb",
+      "tier": "B",
+      "title": "Курб аль-иснад",
+      "author": "аль-Химьяри",
+      "died_ah": 300,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0300IbnJacfarHimyari.QurbIsnad.Shia001119-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0300AH/master/data/0300IbnJacfarHimyari/0300IbnJacfarHimyari.QurbIsnad/0300IbnJacfarHimyari.QurbIsnad.Shia001119-ara1",
+        "tokens": 56562
+      }
+    },
+    {
+      "key": "ghurar",
+      "tier": "B",
+      "title": "Гурар аль-хикам",
+      "author": "аль-Амиди",
+      "died_ah": 500,
+      "category": "nahj",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0500CabdWahidTamimiAmidi.GhurarHikam.Masaha004580-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0500AH/master/data/0500CabdWahidTamimiAmidi/0500CabdWahidTamimiAmidi.GhurarHikam/0500CabdWahidTamimiAmidi.GhurarHikam.Masaha004580-ara1",
+        "tokens": 91916
+      }
+    },
+    {
+      "key": "sulaym",
+      "tier": "B",
+      "title": "Китаб Сулейм ибн Кайс",
+      "author": "Сулейм ибн Кайс аль-Хиляли",
+      "died_ah": 85,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0085SulaymIbnQaysHilali.KitabSulaym.Shia001265-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0100AH/master/data/0085SulaymIbnQaysHilali/0085SulaymIbnQaysHilali.KitabSulaym/0085SulaymIbnQaysHilali.KitabSulaym.Shia001265-ara1",
+        "tokens": 58816
+      },
+      "start": "بسم الله الرحمن الرحيم وصلى الله على محمد وآله الطيبين المنتخبين"
+    },
+    {
+      "key": "makarim",
+      "tier": "B",
+      "title": "Макарим аль-ахляк",
+      "author": "ат-Табарси (Хасан ибн Фадль)",
+      "died_ah": 548,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0548IbnHasanTabarsi.MakarimAkhlaq.Shia001340-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0550AH/master/data/0548IbnHasanTabarsi/0548IbnHasanTabarsi.MakarimAkhlaq/0548IbnHasanTabarsi.MakarimAkhlaq.Shia001340-ara1",
+        "tokens": 125622
+      }
+    },
+    {
+      "key": "ilal",
+      "tier": "B",
+      "title": "Иляль аш-шараи",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0381IbnBabawayhSaduq.CilalSharaic.Shia001140Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0400AH/master/data/0381IbnBabawayhSaduq/0381IbnBabawayhSaduq.CilalSharaic/0381IbnBabawayhSaduq.CilalSharaic.Shia001140Vols-ara1.completed",
+        "tokens": 185627
+      }
+    },
+    {
+      "key": "amali-tusi",
+      "tier": "B",
+      "title": "Аль-Амали",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.Amali.Shia001334-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.Amali/0460ShaykhTusi.Amali.Shia001334-ara1",
+        "tokens": 202090
+      }
+    },
+    {
+      "key": "tibb",
+      "tier": "B",
+      "title": "Тибб аль-аимма",
+      "author": "ибн Бистам (ибн Сабур аз-Заййат)",
+      "died_ah": 401,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0401IbnSaburZayyat.TibbAimma.Shia001288-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0401IbnSaburZayyat/0401IbnSaburZayyat.TibbAimma/0401IbnSaburZayyat.TibbAimma.Shia001288-ara1",
+        "tokens": 32753
+      }
+    },
+    {
+      "key": "bihar",
+      "tier": "B",
+      "title": "Бихар аль-анвар",
+      "author": "аль-Маджлиси",
+      "died_ah": 1110,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1111Majlisi.BiharAnwar.Shia001432Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1125AH/master/data/1111Majlisi/1111Majlisi.BiharAnwar/1111Majlisi.BiharAnwar.Shia001432Vols-ara1",
+        "tokens": 10057104
+      },
+      "default": false,
+      "note": "10 млн слов, в основном повторяет другие книги; загружается только по --books=bihar"
+    },
+    {
+      "key": "tuhaf",
+      "tier": "B",
+      "title": "Тухаф аль-укуль",
+      "author": "Ибн Шуба аль-Харрани",
+      "died_ah": 381,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0400IbnCaliHarrani.TuhafCuqul.Shia001153-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0400AH/master/data/0400IbnCaliHarrani/0400IbnCaliHarrani.TuhafCuqul/0400IbnCaliHarrani.TuhafCuqul.Shia001153-ara1",
+        "tokens": 102480
+      }
+    },
+    {
+      "key": "misbah-sharia",
+      "tier": "B",
+      "title": "Мисбах аш-шариа",
+      "author": "приписывается имаму ас-Садику",
+      "died_ah": 148,
+      "category": "hadith",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0148JacfarSadiq.MisbahSharica.Shia001266-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0150AH/master/data/0148JacfarSadiq/0148JacfarSadiq.MisbahSharica/0148JacfarSadiq.MisbahSharica.Shia001266-ara1",
+        "tokens": 17204
+      }
+    },
+    {
+      "key": "tafsir-qummi",
+      "tier": "B",
+      "title": "Тафсир аль-Кумми",
+      "author": "Али ибн Ибрахим аль-Кумми",
+      "died_ah": 329,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0329IbnIbrahimQummi.Tafsir.Shia002337Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0350AH/master/data/0329IbnIbrahimQummi/0329IbnIbrahimQummi.Tafsir/0329IbnIbrahimQummi.Tafsir.Shia002337Vols-ara1",
+        "tokens": 248352
+      }
+    },
+    {
+      "key": "ayyashi",
+      "tier": "B",
+      "title": "Тафсир аль-Айяши",
+      "author": "аль-Айяши",
+      "died_ah": 320,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0320IbnMascudCayyashi.Tafsir.Shia002335Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0325AH/master/data/0320IbnMascudCayyashi/0320IbnMascudCayyashi.Tafsir/0320IbnMascudCayyashi.Tafsir.Shia002335Vols-ara1",
+        "tokens": 225206
+      }
+    },
+    {
+      "key": "furat",
+      "tier": "B",
+      "title": "Тафсир Фурата",
+      "author": "Фурат аль-Куфи",
+      "died_ah": 352,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0352IbnIbrahimKufi.Tafsir.Shia002339-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0375AH/master/data/0352IbnIbrahimKufi/0352IbnIbrahimKufi.Tafsir/0352IbnIbrahimKufi.Tafsir.Shia002339-ara1",
+        "tokens": 167063
+      },
+      "start": "انزل القرآن على أربعة أرباع"
+    },
+    {
+      "key": "safi",
+      "tier": "B",
+      "title": "Тафсир ас-Сафи",
+      "author": "аль-Файд аль-Кашани",
+      "died_ah": 1091,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1091MuhammadMuhsinFaydKashani.TafsirSafi.Shia002382Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1100AH/master/data/1091MuhammadMuhsinFaydKashani/1091MuhammadMuhsinFaydKashani.TafsirSafi/1091MuhammadMuhsinFaydKashani.TafsirSafi.Shia002382Vols-ara1",
+        "tokens": 771590
+      }
+    },
+    {
+      "key": "nur-thaqalayn",
+      "tier": "B",
+      "title": "Нур ас-сакалейн",
+      "author": "аль-Хувейзи",
+      "died_ah": 1112,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1112IbnJumcaHuwayzi.TafsirNurThaqalayn.Shia002389Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1125AH/master/data/1112IbnJumcaHuwayzi/1112IbnJumcaHuwayzi.TafsirNurThaqalayn/1112IbnJumcaHuwayzi.TafsirNurThaqalayn.Shia002389Vols-ara1",
+        "tokens": 1018172
+      }
+    },
+    {
+      "key": "tibyan",
+      "tier": "B",
+      "title": "Ат-тибьян",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.Tibyan.Shia002341Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.Tibyan/0460ShaykhTusi.Tibyan.Shia002341Vols-ara1",
+        "tokens": 1273432
+      }
+    },
+    {
+      "key": "majma",
+      "tier": "B",
+      "title": "Маджма аль-баян",
+      "author": "ат-Табарси",
+      "died_ah": 548,
+      "category": "tafsir",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0548IbnHasanTabarsi.TafsirMajmacBayan.Shia002359Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0550AH/master/data/0548IbnHasanTabarsi/0548IbnHasanTabarsi.TafsirMajmacBayan/0548IbnHasanTabarsi.TafsirMajmacBayan.Shia002359Vols-ara1",
+        "tokens": 1432578
+      }
+    },
+    {
+      "key": "sahifa",
+      "tier": "B",
+      "title": "Ас-Сахифа ас-Саджжадия",
+      "author": "имам Зейн аль-Абидин",
+      "died_ah": 95,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0786ShahidAwwal.SahifaSajjadiyya.Shia001111-ara2",
+        "url": "https://raw.githubusercontent.com/OpenITI/0800AH/master/data/0786ShahidAwwal/0786ShahidAwwal.SahifaSajjadiyya/0786ShahidAwwal.SahifaSajjadiyya.Shia001111-ara2.completed",
+        "tokens": 91782
+      }
+    },
+    {
+      "key": "iqbal",
+      "tier": "B",
+      "title": "Икбаль аль-амаль",
+      "author": "Ибн Таус",
+      "died_ah": 664,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0664IbnTawus.IqbalAcmal.Shia001362Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0675AH/master/data/0664IbnTawus/0664IbnTawus.IqbalAcmal/0664IbnTawus.IqbalAcmal.Shia001362Vols-ara1",
+        "tokens": 261123
+      }
+    },
+    {
+      "key": "misbah",
+      "tier": "B",
+      "title": "Мисбах аль-мутаhаджжид",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.MisbahMutahajjad.Shia000042-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.MisbahMutahajjad/0460ShaykhTusi.MisbahMutahajjad.Shia000042-ara1",
+        "tokens": 169498
+      }
+    },
+    {
+      "key": "kafami",
+      "tier": "B",
+      "title": "Аль-мисбах",
+      "author": "аль-Кафами",
+      "died_ah": 905,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0905IbnCaliTaqiDinKafcami.Misbah.Shia001399-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0925AH/master/data/0905IbnCaliTaqiDinKafcami/0905IbnCaliTaqiDinKafcami.Misbah/0905IbnCaliTaqiDinKafcami.Misbah.Shia001399-ara1",
+        "tokens": 200340
+      },
+      "start": "وانما بنينا هذا الكتاب على هذه الأبواب"
+    },
+    {
+      "key": "mazar-mashhadi",
+      "tier": "B",
+      "title": "Аль-мазар аль-кабир",
+      "author": "Ибн аль-Машхади",
+      "died_ah": 610,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0610MuhammadIbnMashhadi.Mazar.Shia001357-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0625AH/master/data/0610MuhammadIbnMashhadi/0610MuhammadIbnMashhadi.Mazar/0610MuhammadIbnMashhadi.Mazar.Shia001357-ara1",
+        "tokens": 94592
+      }
+    },
+    {
+      "key": "mazar-mufid",
+      "tier": "B",
+      "title": "Аль-мазар",
+      "author": "шейх аль-Муфид",
+      "died_ah": 413,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0413ShaykhMufid.Mazar.Shia001305-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0413ShaykhMufid/0413ShaykhMufid.Mazar/0413ShaykhMufid.Mazar.Shia001305-ara1",
+        "tokens": 22715
+      }
+    },
+    {
+      "key": "udda",
+      "tier": "B",
+      "title": "Уддат ад-даи",
+      "author": "Ибн Фахд аль-Хилли",
+      "died_ah": 841,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0841JamalDinIbnFahdHilli.CuddatDaci.Shia001391-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0850AH/master/data/0841JamalDinIbnFahdHilli/0841JamalDinIbnFahdHilli.CuddatDaci/0841JamalDinIbnFahdHilli.CuddatDaci.Shia001391-ara1",
+        "tokens": 60214
+      }
+    },
+    {
+      "key": "mafatih",
+      "tier": "B",
+      "title": "Мафатих аль-джинан",
+      "author": "шейх Аббас аль-Кумми",
+      "died_ah": 1359,
+      "category": "dua",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1375AH/master/data/1359CabbasQummi/1359CabbasQummi.MafatihJinan/1359CabbasQummi.MafatihJinan.Zaydiyya0000236-ara1",
+        "tokens": 154562
+      }
+    },
+    {
+      "key": "manaqib",
+      "tier": "B",
+      "title": "Манакиб Аль Аби Талиб",
+      "author": "Ибн Шахрашуб",
+      "died_ah": 588,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0588IbnShahrAshub.ManaqibAlAbiTalib.Shia001349Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0600AH/master/data/0588IbnShahrAshub/0588IbnShahrAshub.ManaqibAlAbiTalib/0588IbnShahrAshub.ManaqibAlAbiTalib.Shia001349Vols-ara1",
+        "tokens": 420134
+      }
+    },
+    {
+      "key": "kashf-ghumma",
+      "tier": "B",
+      "title": "Кашф аль-гумма",
+      "author": "аль-Ирбили",
+      "died_ah": 692,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0693IbnAbiFathIrbili.KashfGhumma.Shia003707Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0700AH/master/data/0693IbnAbiFathIrbili/0693IbnAbiFathIrbili.KashfGhumma/0693IbnAbiFathIrbili.KashfGhumma.Shia003707Vols-ara1.completed",
+        "tokens": 305905
+      }
+    },
+    {
+      "key": "ilam",
+      "tier": "B",
+      "title": "Илям аль-вара",
+      "author": "ат-Табарси",
+      "died_ah": 548,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0548IbnHasanTabarsi.IclamWara.Shia003695Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0550AH/master/data/0548IbnHasanTabarsi/0548IbnHasanTabarsi.IclamWara/0548IbnHasanTabarsi.IclamWara.Shia003695Vols-ara1",
+        "tokens": 137551
+      }
+    },
+    {
+      "key": "irshad",
+      "tier": "B",
+      "title": "Аль-иршад",
+      "author": "шейх аль-Муфид",
+      "died_ah": 413,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0413ShaykhMufid.Irshad.Shia001294Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0413ShaykhMufid/0413ShaykhMufid.Irshad/0413ShaykhMufid.Irshad.Shia001294Vols-ara1",
+        "tokens": 153198
+      },
+      "start": "قال: حدثني الشيخ السعيد المفيد أبو عبد الله"
+    },
+    {
+      "key": "jamal",
+      "tier": "B",
+      "title": "Аль-джамаль",
+      "author": "шейх аль-Муфид",
+      "died_ah": 413,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0413ShaykhMufid.Jamal.Shia003687-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0413ShaykhMufid/0413ShaykhMufid.Jamal/0413ShaykhMufid.Jamal.Shia003687-ara1",
+        "tokens": 52808
+      }
+    },
+    {
+      "key": "najashi",
+      "tier": "B",
+      "title": "Риджаль ан-Наджаши",
+      "author": "ан-Наджаши",
+      "died_ah": 450,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0450Najashi.Rijal.Shia002931-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0450Najashi/0450Najashi.Rijal/0450Najashi.Rijal.Shia002931-ara1.mARkdown",
+        "tokens": 89053
+      }
+    },
+    {
+      "key": "kashshi",
+      "tier": "B",
+      "title": "Ихтияр марифат ар-риджаль (Риджаль аль-Кашши)",
+      "author": "аль-Кашши / шейх ат-Туси",
+      "died_ah": 460,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.IkhtiyarMacrifatRijal.Shia002932VolsBK1-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.IkhtiyarMacrifatRijal/0460ShaykhTusi.IkhtiyarMacrifatRijal.Shia002932VolsBK1-ara1.mARkdown",
+        "tokens": 118001
+      }
+    },
+    {
+      "key": "rijal-tusi",
+      "tier": "B",
+      "title": "Риджаль ат-Туси",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.Rijal.Shia002935-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.Rijal/0460ShaykhTusi.Rijal.Shia002935-ara1.mARkdown",
+        "tokens": 57351
+      }
+    },
+    {
+      "key": "fihrist",
+      "tier": "B",
+      "title": "Аль-фихрист",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.Fihrist.Shia002934-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.Fihrist/0460ShaykhTusi.Fihrist.Shia002934-ara1.mARkdown",
+        "tokens": 39810
+      }
+    },
+    {
+      "key": "khulasa",
+      "tier": "B",
+      "title": "Хуласат аль-аквал",
+      "author": "аль-Алляма аль-Хилли",
+      "died_ah": 726,
+      "category": "history",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0726CallamaHilli.KhulasatAqwal.Shia002940-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0726CallamaHilli/0726CallamaHilli.KhulasatAqwal/0726CallamaHilli.KhulasatAqwal.Shia002940-ara1.completed",
+        "tokens": 63194
+      }
+    },
+    {
+      "key": "kashf-murad",
+      "tier": "B",
+      "title": "Кашф аль-мурад (шарх «Таджрид аль-итикад»)",
+      "author": "аль-Алляма аль-Хилли",
+      "died_ah": 726,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0726CallamaHilli.KashfMurad.Shia004016-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0726CallamaHilli/0726CallamaHilli.KashfMurad/0726CallamaHilli.KashfMurad.Shia004016-ara1",
+        "tokens": 105756
+      },
+      "start": "الحمد لله القاهر سلطانه العظيم شأنه"
+    },
+    {
+      "key": "awail",
+      "tier": "B",
+      "title": "Аваиль аль-макалят",
+      "author": "шейх аль-Муфид",
+      "died_ah": 413,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0413ShaykhMufid.AwailMaqalat.Shia001292-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0413ShaykhMufid/0413ShaykhMufid.AwailMaqalat/0413ShaykhMufid.AwailMaqalat.Shia001292-ara1",
+        "tokens": 17980
+      }
+    },
+    {
+      "key": "firaq",
+      "tier": "B",
+      "title": "Фирак аш-шиа",
+      "author": "ан-Наубахти",
+      "died_ah": 310,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0310Nawbakhti.FiraqShica.JK001232-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0325AH/master/data/0310Nawbakhti/0310Nawbakhti.FiraqShica/0310Nawbakhti.FiraqShica.JK001232-ara1",
+        "tokens": 17632
+      }
+    },
+    {
+      "key": "shafi",
+      "tier": "B",
+      "title": "Аш-шафи фи-ль-имама",
+      "author": "аш-Шариф аль-Муртада",
+      "died_ah": 436,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0436SharifMurtada.ShafiFiImama.Shia003996Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0436SharifMurtada/0436SharifMurtada.ShafiFiImama/0436SharifMurtada.ShafiFiImama.Shia003996Vols-ara1",
+        "tokens": 273029
+      }
+    },
+    {
+      "key": "rasail-murtada",
+      "tier": "B",
+      "title": "Расаиль аш-Шариф аль-Муртада",
+      "author": "аш-Шариф аль-Муртада",
+      "died_ah": 436,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0436SharifMurtada.Rasail.Shia000019Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0436SharifMurtada/0436SharifMurtada.Rasail/0436SharifMurtada.Rasail.Shia000019Vols-ara1",
+        "tokens": 266574
+      }
+    },
+    {
+      "key": "nihaya",
+      "tier": "B",
+      "title": "Нихаят аль-марам",
+      "author": "аль-Алляма аль-Хилли",
+      "died_ah": 726,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0726CallamaHilli.NihayatMaram.Rafed0003369Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0726CallamaHilli/0726CallamaHilli.NihayatMaram/0726CallamaHilli.NihayatMaram.Rafed0003369Vols-ara1",
+        "tokens": 337454
+      }
+    },
+    {
+      "key": "muqni-ghayba",
+      "tier": "B",
+      "title": "Аль-мукни фи-ль-гайба",
+      "author": "аш-Шариф аль-Муртада",
+      "died_ah": 436,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0436SharifMurtada.MuqnicFiGhayba.Shia003688-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0436SharifMurtada/0436SharifMurtada.MuqnicFiGhayba/0436SharifMurtada.MuqnicFiGhayba.Shia003688-ara1",
+        "tokens": 13093
+      },
+      "start": "بسم الله الرحمن الرحيم الحمد لله، وسلام ع"
+    },
+    {
+      "key": "mashariq",
+      "tier": "B",
+      "title": "Машарик анвар аль-якин",
+      "author": "Раджаб аль-Бурси",
+      "died_ah": 813,
+      "category": "kalam",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0813RajabIbnMuhammadBursi.MashariqAnwar.Shia004023-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0825AH/master/data/0813RajabIbnMuhammadBursi/0813RajabIbnMuhammadBursi.MashariqAnwar/0813RajabIbnMuhammadBursi.MashariqAnwar.Shia004023-ara1",
+        "tokens": 97234
+      },
+      "start": "بسم الله الرحمن الرحيم تمهيد الحمد لله الواجد"
+    },
+    {
+      "key": "intisar",
+      "tier": "B",
+      "title": "Аль-интисар",
+      "author": "аш-Шариф аль-Муртада",
+      "died_ah": 436,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0436SharifMurtada.Intisar.Shia000017-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0436SharifMurtada/0436SharifMurtada.Intisar/0436SharifMurtada.Intisar.Shia000017-ara1",
+        "tokens": 83737
+      }
+    },
+    {
+      "key": "nasiriyyat",
+      "tier": "B",
+      "title": "Аль-масаиль ан-насирийят",
+      "author": "аш-Шариф аль-Муртада",
+      "died_ah": 436,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0436SharifMurtada.Nasiriyyat.Shia000018-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0436SharifMurtada/0436SharifMurtada.Nasiriyyat/0436SharifMurtada.Nasiriyyat.Shia000018-ara1",
+        "tokens": 48635
+      }
+    },
+    {
+      "key": "muqni",
+      "tier": "B",
+      "title": "Аль-мукни",
+      "author": "шейх ас-Садук",
+      "died_ah": 381,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0381IbnBabawayhSaduq.Muqnic.Shia000003-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0400AH/master/data/0381IbnBabawayhSaduq/0381IbnBabawayhSaduq.Muqnic/0381IbnBabawayhSaduq.Muqnic.Shia000003-ara1.mARkdown",
+        "tokens": 47768
+      }
+    },
+    {
+      "key": "muqnia",
+      "tier": "B",
+      "title": "Аль-мукниа",
+      "author": "шейх аль-Муфид",
+      "died_ah": 413,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0413ShaykhMufid.Muqnica.Shia000011-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0413ShaykhMufid/0413ShaykhMufid.Muqnica/0413ShaykhMufid.Muqnica.Shia000011-ara1",
+        "tokens": 179931
+      },
+      "start": "أما بعد، سلام عليك أيها الولي المخلص"
+    },
+    {
+      "key": "sharai",
+      "tier": "B",
+      "title": "Шараи аль-ислам",
+      "author": "аль-Мухаккик аль-Хилли",
+      "died_ah": 676,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0676IbnHasanMuhaqqiqHilli.SharaicIslam.Shia000057Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0700AH/master/data/0676IbnHasanMuhaqqiqHilli/0676IbnHasanMuhaqqiqHilli.SharaicIslam/0676IbnHasanMuhaqqiqHilli.SharaicIslam.Shia000057Vols-ara1",
+        "tokens": 179486
+      }
+    },
+    {
+      "key": "makasib",
+      "tier": "B",
+      "title": "Аль-макасиб",
+      "author": "шейх аль-Ансари",
+      "died_ah": 1281,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1281MurtadaAnsari.Makasib.Shia000376Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1300AH/master/data/1281MurtadaAnsari/1281MurtadaAnsari.Makasib/1281MurtadaAnsari.Makasib.Shia000376Vols-ara1",
+        "tokens": 322988
+      },
+      "start": "الحمد لله رب العالمين والصلاة والسلام على محمد وآله الطاهرين ولعنة"
+    },
+    {
+      "key": "dharia",
+      "tier": "B",
+      "title": "Аз-зариа иля усуль аш-шариа",
+      "author": "аш-Шариф аль-Муртада",
+      "died_ah": 436,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0436SharifMurtada.Dharica.Shia002746Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0450AH/master/data/0436SharifMurtada/0436SharifMurtada.Dharica/0436SharifMurtada.Dharica.Shia002746Vols-ara1",
+        "tokens": 117423
+      },
+      "start": "الحمد لله حمد الشاكرين"
+    },
+    {
+      "key": "fawaid",
+      "tier": "B",
+      "title": "Аль-фаваид аль-мадания",
+      "author": "аль-Астарабади",
+      "died_ah": 1036,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1023MuhammadAminAstarabadi.FawaidMadaniyya.Shia002759BK1-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1025AH/master/data/1023MuhammadAminAstarabadi/1023MuhammadAminAstarabadi.FawaidMadaniyya/1023MuhammadAminAstarabadi.FawaidMadaniyya.Shia002759BK1-ara1",
+        "tokens": 116312
+      }
+    },
+    {
+      "key": "qawanin",
+      "tier": "B",
+      "title": "Каванин аль-усуль",
+      "author": "мирза аль-Кумми",
+      "died_ah": 1231,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1231MirzaAbuQasimQummi.QawaninUsul.Shia002760-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1250AH/master/data/1231MirzaAbuQasimQummi/1231MirzaAbuQasimQummi.QawaninUsul/1231MirzaAbuQasimQummi.QawaninUsul.Shia002760-ara1",
+        "tokens": 166869
+      },
+      "start": "هذا كتاب قوانين الأصول"
+    },
+    {
+      "key": "faraid",
+      "tier": "B",
+      "title": "Фараид аль-усуль (Расаиль)",
+      "author": "шейх аль-Ансари",
+      "died_ah": 1281,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1281MurtadaAnsari.FaraidUsul.Shia002766Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1300AH/master/data/1281MurtadaAnsari/1281MurtadaAnsari.FaraidUsul/1281MurtadaAnsari.FaraidUsul.Shia002766Vols-ara1",
+        "tokens": 237395
+      }
+    },
+    {
+      "key": "kifaya",
+      "tier": "B",
+      "title": "Кифаят аль-усуль",
+      "author": "Ахунд аль-Хорасани",
+      "died_ah": 1329,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "1329MuhammadKazimAkhundKhurasani.KifayatUsul.Shia002773-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/1350AH/master/data/1329MuhammadKazimAkhundKhurasani/1329MuhammadKazimAkhundKhurasani.KifayatUsul/1329MuhammadKazimAkhundKhurasani.KifayatUsul.Shia002773-ara1",
+        "tokens": 97540
+      }
+    },
+    {
+      "key": "burhan",
+      "tier": "N",
+      "title": "Аль-бурхан фи тафсир аль-Куран",
+      "author": "Сейид Хашим аль-Бахрани",
+      "died_ah": 1107,
+      "note": "В OpenITI нет. На archive.org лежит скан издания аль-Аалями 2006 г.: пометку «общественное достояние» поставил загрузивший, а не издатель, в издании есть примечания редактора. Не берём"
+    },
+    {
+      "key": "ibn-maytham",
+      "tier": "N",
+      "title": "Шарх Нахдж аль-балага",
+      "author": "Ибн Майсам аль-Бахрани",
+      "died_ah": 699,
+      "note": "В OpenITI есть только другие его книги (шарх 100 изречений, Каваид аль-марам); самого шарха «Нахдж» нет"
+    },
+    {
+      "key": "minhaj-baraa",
+      "tier": "N",
+      "title": "Минхадж аль-бараа",
+      "author": "Хабибулла аль-Хои",
+      "died_ah": 1324,
+      "note": "Открытой цифровой копии не нашлось"
+    },
+    {
+      "key": "muhaj",
+      "tier": "N",
+      "title": "Мухадж ад-даават",
+      "author": "Ибн Таус",
+      "died_ah": 664,
+      "note": "В OpenITI 20 книг Ибн Тауса, но «Мухадж» среди них нет"
+    },
+    {
+      "key": "baqiyat",
+      "tier": "N",
+      "title": "Бакият ас-салихат",
+      "author": "шейх Аббас аль-Кумми",
+      "died_ah": 1359,
+      "note": "Открытой цифровой копии не нашлось (обычно печатается на полях «Мафатих»; в файле OpenITI «Мафатих» её нет)"
+    },
+    {
+      "key": "nafas",
+      "tier": "N",
+      "title": "Нафас аль-махмум",
+      "author": "шейх Аббас аль-Кумми",
+      "died_ah": 1359,
+      "note": "Открытой цифровой копии не нашлось"
+    },
+    {
+      "key": "udda-usul",
+      "tier": "B",
+      "title": "Аль-удда фи усуль аль-фикх",
+      "author": "шейх ат-Туси",
+      "died_ah": 460,
+      "category": "fiqh",
+      "source": "openiti",
+      "openiti": {
+        "uri": "0460ShaykhTusi.CiddatUsul.Shia002748Vols-ara1",
+        "url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0460ShaykhTusi/0460ShaykhTusi.CiddatUsul/0460ShaykhTusi.CiddatUsul.Shia002748Vols-ara1",
+        "tokens": 128848
+      },
+      "note": "Издание М. Р. Ансари Кумми (1417/1997); второе издание в OpenITI (Shia002750) идёт с поздней хашией аль-Казвини, его не берём"
+    },
+    {
+      "key": "jami-asrar",
+      "tier": "N",
+      "title": "Джами аль-асрар",
+      "author": "Сейид Хейдар аль-Амули",
+      "died_ah": 787,
+      "note": "Открытой цифровой копии не нашлось"
+    },
+    {
+      "key": "tajrid",
+      "tier": "N",
+      "title": "Таджрид аль-итикад (сам текст)",
+      "author": "Насир ад-дин ат-Туси",
+      "died_ah": 672,
+      "note": "Отдельного текста в открытом доступе нет, но «Кашф аль-мурад» (kashf-murad) приводит «Таджрид» целиком: каждый фрагмент после «قال», комментарий аль-Хилли после «أقول»"
+    },
+    {
+      "tier": "C",
+      "title": "Аль-Мизан фи тафсир аль-Куран",
+      "author": "Алляме Табатабаи",
+      "note": "ждём ответа Tawheed Institute; 13 томов WOFIS — проверить условия"
+    },
+    {
+      "tier": "C",
+      "title": "Тафсир-е Немуне / Паям-е Куран / Паям-е имам / Мафатих-е новин",
+      "author": "Макарем Ширази",
+      "note": "издательство Мадрасат аль-Имам Али"
+    },
+    {
+      "tier": "C",
+      "title": "Мин вахй аль-Куран",
+      "author": "Фадлулла",
+      "note": ""
+    },
+    {
+      "tier": "C",
+      "title": "Фи зилял Нахдж аль-балага",
+      "author": "Мугния",
+      "note": ""
+    },
+    {
+      "tier": "C",
+      "title": "Масадир Нахдж аль-балага",
+      "author": "аль-Хусейни аль-Хатиб",
+      "note": ""
+    },
+    {
+      "tier": "C",
+      "title": "Аль-Гадир",
+      "author": "аль-Амини (ум. 1970)",
+      "note": "срок охраны зависит от страны — нужна проверка"
+    },
+    {
+      "tier": "C",
+      "title": "Мизан аль-хикма и др.",
+      "author": "Рейшахри",
+      "note": "Dar al-Hadith"
+    },
+    {
+      "tier": "C",
+      "title": "Муджам риджаль аль-хадис, Минхадж ас-салихин",
+      "author": "аятолла аль-Хои",
+      "note": "есть в OpenITI, но авторское право действует"
+    },
+    {
+      "tier": "C",
+      "title": "Муджам аль-ахадис аль-мутабара",
+      "author": "аль-Мухсини",
+      "note": "есть в Thaqalayn, но исключён: современный труд"
+    },
+    {
+      "tier": "C",
+      "title": "Рисале, истифта, лекции",
+      "author": "Хомейни, Хаменеи, Систани, Вахид, Хаким, Хейдари, Джавади Амули, Бакир ас-Садр, Мутаххари",
+      "note": "офисы марджа / издательства"
+    },
+    {
+      "tier": "C",
+      "title": "Английские переводы и современные англоязычные книги",
+      "author": "разные",
+      "note": "переводчики/издательства"
+    },
+    {
+      "tier": "D",
+      "title": "Сочинения ас-Суюти",
+      "note": "суннитский автор"
+    },
+    {
+      "tier": "D",
+      "title": "Шарх Нахдж аль-балага Ибн Абиль-Хадида",
+      "note": "мутазилит"
+    },
+    {
+      "tier": "D",
+      "title": "Шарх Нахдж аль-балага Мухаммада Абдо",
+      "note": "суннитский автор"
+    },
+    {
+      "tier": "D",
+      "title": "Муфрадат аль-Рагиба аль-Исфахани",
+      "note": "не шиитский автор"
+    },
+    {
+      "tier": "D",
+      "title": "Даим аль-ислам",
+      "note": "исмаилитский фикх"
+    },
+    {
+      "tier": "D",
+      "title": "Маариж Нахдж аль-балага (аль-Байхаки)",
+      "note": "спорная атрибуция — не включаем"
+    },
+    {
+      "tier": "D",
+      "title": "Джордак «Голос человеческой справедливости»",
+      "note": "христианский автор"
+    },
+    {
+      "tier": "D",
+      "title": "Досье и расшифровки YouTube",
+      "note": "не первоисточник"
+    }
+  ]
+}
