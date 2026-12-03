@@ -10,7 +10,7 @@ import { handle, human, parse } from "../lib/haqq/handle.ts";
 import { ipKey, refund, take } from "../lib/haqq/limits.ts";
 import { search } from "../lib/haqq/search.ts";
 import { bookInfo, classify, grades, thaqRows } from "../lib/haqq/thaqalayn.ts";
-import { loadOpenITI, loadThaqalayn } from "../scripts/haqq-load.mjs";
+import { hasRoom, loadOpenITI, loadThaqalayn } from "../scripts/haqq-load.mjs";
 import { cleanOi, oiRows } from "../lib/haqq/openiti.ts";
 
 const demo = JSON.parse(fs.readFileSync(new URL("../data/haqq-demo.json", import.meta.url)));
@@ -30,7 +30,7 @@ before(async () => {
   const s = await addSource(db, { slug: "secret", title: "Без прав", category: "tafsir", credit: "x", license: "?", rights_ok: false });
   await addPassages(db, s, [{ ref: "1", ord: 1, ar: at }]);
   const rows = await db("SELECT id FROM haqq_passages ORDER BY id");
-  for (let i = 0; i < rows.length; i++) await db("UPDATE haqq_passages SET embedding = $2::vector WHERE id = $1", [rows[i].id, `[${unit(i).join(",")}]`]);
+  for (let i = 0; i < rows.length; i++) await db("UPDATE haqq_passages SET embedding = $2::halfvec WHERE id = $1", [rows[i].id, `[${unit(i).join(",")}]`]);
 });
 
 test("арабский: нормализация и место цитаты в исходном тексте", () => {
@@ -54,6 +54,13 @@ test("поиск: слова находят то, чего не видит см�
 test("поиск: фильтр и права", async () => {
   assert.ok((await search(db, unit(0), ["صبر"], ["dua"], 8)).every((p) => p.category === "dua"));
   for (const c of [null, ["tafsir"]]) assert.ok((await search(db, unit(0), ["استعينوا بالصبر"], c, 50)).every((p) => p.title !== "Без прав"));
+});
+test("поиск идёт по индексам, а не перебором таблицы", async () => {
+  await pg.exec("SET enable_seqscan = off");
+  try {
+    const plan = (await search((t, p) => db("EXPLAIN " + t, p), unit(0), ["صبر"], null, 8)).map((r) => r["QUERY PLAN"]).join("\n");
+    assert.match(plan, /haqq_passages_vec/); assert.match(plan, /haqq_passages_words/);
+  } finally { await pg.exec("RESET enable_seqscan"); }
 });
 const P = demo.map((d, i) => ({ id: i, ref: d.ref, text_ar: d.ar, text_ru: null, grade: null, title: "Коран", category: "quran", author: null, credit: "T", credit_url: null }));
 const ok = { n: 1, quote: "ٱسْتَعِينُوا۟ بِٱلصَّبْرِ" };
@@ -150,7 +157,7 @@ test("загрузка Thaqalayn и фильтр «только достовер
   try { await loadThaqalayn(db, async (p) => api[decodeURIComponent(p)]); await loadThaqalayn(db, async (p) => api[decodeURIComponent(p)]); } finally { console.warn = warn; process.stdout.write = out; }
   const rows = await db("SELECT s.title, p.ref, p.grade_class FROM haqq_passages p JOIN haqq_sources s ON s.id=p.source_id WHERE s.slug LIKE 'thaq-%' ORDER BY s.title, p.ord");
   assert.deepEqual(rows.map((r) => [r.title, r.ref, r.grade_class]), [["Аль-Кафи, т. 9", "т. 9, № 1", "strong"], ["Аль-Кафи, т. 9", "т. 9, № 2", "weak"], ["Аль-Кафи, т. 9", "т. 9, № 3", "none"], ["Нахдж аль-Балага", "№ 1", "none"]]);
-  const far = unit(767), ids = await db("SELECT id FROM haqq_passages WHERE embedding IS NULL"); for (const r of ids) await db("UPDATE haqq_passages SET embedding=$2::vector WHERE id=$1", [r.id, `[${far.join(",")}]`]);
+  const far = unit(767), ids = await db("SELECT id FROM haqq_passages WHERE embedding IS NULL"); for (const r of ids) await db("UPDATE haqq_passages SET embedding=$2::halfvec WHERE id=$1", [r.id, `[${far.join(",")}]`]);
   const got = async (strict) => (await search(db, unit(767), ["الصبر"], ["hadith", "nahj"], 20, strict)).map((p) => p.ref + "|" + p.title).sort();
   assert.deepEqual(await got(true), ["т. 9, № 1|Аль-Кафи, т. 9", "№ 1|Нахдж аль-Балага"]);
   assert.equal((await got(false)).length, 4);
@@ -215,4 +222,12 @@ test("OpenITI: реестр и загрузка", async () => {
   assert.ok(s.rights_ok && /CC BY-NC-SA 4\.0/.test(s.license) && s.credit_url.startsWith("https://github.com/OpenITI/"));
   assert.equal(Number((await db("SELECT count(*) c FROM haqq_passages WHERE source_id = $1", [s.id]))[0].c), 22);
   await assert.rejects(loadOpenITI(db, one, ["nope"], async () => text), /нет в реестре/);
+  // места нет — книга пропущена и названа, база не тронута; уже загруженная книга новых мест не требует
+  const size = Number((await db("SELECT pg_database_size(current_database())::float8 s"))[0].s);
+  const big = { books: [{ ...one.books[0], key: "big" }] };
+  assert.deepEqual(await loadOpenITI(db, big, null, async () => text, size + 1000), [B[0].title]);
+  assert.equal((await db("SELECT 1 FROM haqq_sources WHERE slug = 'oi-big'")).length, 0);
+  await db("UPDATE haqq_passages SET embedding = $1::halfvec WHERE embedding IS NULL", [`[${unit(5).join(",")}]`]);
+  const after = Number((await db("SELECT pg_database_size(current_database())::float8 s"))[0].s);
+  assert.ok(await hasRoom(db, "oi-t", oiRows(text, {}).rows, after + 1000));
 });

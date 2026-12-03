@@ -23,16 +23,18 @@ CREATE TABLE IF NOT EXISTS haqq_passages (
   text_ru     text,                   -- перевод, только с согласия переводчика
   search      text NOT NULL,          -- нормализованный арабский, только для поиска
   grade       text,
-  embedding   vector(768),
+  embedding   halfvec(768),           -- половинная точность: вдвое меньше места, поиск почти не меняется
   embed_model text,
-  fts         tsvector GENERATED ALWAYS AS (to_tsvector('simple', search)) STORED,
   UNIQUE (source_id, ref)
 );
 -- оценка достоверности: strong — есть оценка «достоверный/хороший/надёжный», weak — только слабые, none — оценок нет
 ALTER TABLE haqq_passages ADD COLUMN IF NOT EXISTS grade_class text NOT NULL DEFAULT 'none';
 ALTER TABLE haqq_passages ADD COLUMN IF NOT EXISTS url text;
-CREATE INDEX IF NOT EXISTS haqq_passages_fts ON haqq_passages USING gin (fts);
-CREATE INDEX IF NOT EXISTS haqq_passages_vec ON haqq_passages USING hnsw (embedding vector_cosine_ops);
+-- Поиск по словам идёт по индексу от выражения: отдельная колонка tsvector заняла бы ещё ~2 КБ на отрывок
+CREATE INDEX IF NOT EXISTS haqq_passages_words ON haqq_passages USING gin (to_tsvector('simple', search));
+CREATE INDEX IF NOT EXISTS haqq_passages_vec ON haqq_passages USING hnsw (embedding halfvec_cosine_ops);
+-- С фильтром по разделам индекс добирает кандидатов, пока не наберёт нужное число (pgvector 0.8+)
+DO $$ BEGIN EXECUTE format('ALTER DATABASE %I SET hnsw.iterative_scan = relaxed_order', current_database()); EXCEPTION WHEN others THEN RAISE NOTICE 'hnsw.iterative_scan не включён: %', SQLERRM; END $$;
 
 -- Счётчики лимитов. Вопросы и ответы не храним; вместо IP лежит HMAC.
 CREATE TABLE IF NOT EXISTS haqq_usage (

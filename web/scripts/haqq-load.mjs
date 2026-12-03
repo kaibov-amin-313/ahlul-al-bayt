@@ -23,6 +23,21 @@ export async function addPassages(db, id, rows) {
       [id, b.map((x) => x.ref), b.map((x) => x.ord), b.map((x) => x.ar), b.map((x) => foldAr(x.search ?? x.ar)), b.map((x) => x.grade ?? null), b.map((x) => x.grade_class ?? "none"), b.map((x) => x.url ?? null)]);
   }
 }
+// Бесплатный Neon перестаёт принимать запись, когда база перерастает 1 ГБ. Перед каждой книгой считаем, хватит ли места
+// на её текст и на векторы: её собственные и уже загруженных отрывков, которым вектор ещё не посчитан.
+// Цифры замерены на корпусе: ~21 байт на слово текста вместе с индексами, ~3,8 КБ на вектор вместе с индексом HNSW.
+export const SPACE = { word: 21, row: 200, vector: 3800 };
+export const limitBytes = (env = process.env) => (Number(env.HAQQ_DB_LIMIT_MB) || 950) * 1e6;
+const dbState = async (db, slug = "") => (await db(`SELECT pg_database_size(current_database())::float8 AS size,
+  (SELECT count(*) FROM haqq_passages WHERE embedding IS NULL)::float8 AS pending,
+  (SELECT count(*) FROM haqq_passages p JOIN haqq_sources s ON s.id = p.source_id WHERE s.slug = $1)::float8 AS have`, [slug]))[0];
+export async function hasRoom(db, slug, rows, limit) {
+  const st = await dbState(db, slug);
+  const fresh = Math.max(0, rows.length - st.have) / (rows.length || 1);
+  const words = rows.reduce((a, x) => a + (x.ar.match(/\S+/g)?.length ?? 0), 0);
+  return st.size + st.pending * SPACE.vector + fresh * (words * SPACE.word + rows.length * (SPACE.row + SPACE.vector)) <= limit;
+}
+const mb = (b) => Math.round(b / 1e6) + " МБ";
 // Тексты Корана: показываем усмани без изменений, ищем по упрощённому письму
 export function quranRows(uthmani, clean) {
   const rows = [];
@@ -57,16 +72,20 @@ async function main() {
   const duas = JSON.parse(fs.readFileSync(new URL("data/duas.ar.json", root), "utf8"));
   await addPassages(db, await addSource(db, { slug: "kumayl", title: "Дуа Кумайль", category: "dua", author: "Имам Али (а)", credit: "Ahlul al-Bayt", license: "арабский текст, общественное достояние", rights_ok: true }), duaRows(duas.kumayl));
   }
-  if (only.has("thaqalayn")) await loadThaqalayn(db);
-  if (only.has("openiti") || books) await loadOpenITI(db, JSON.parse(fs.readFileSync(new URL("data/haqq-catalog.json", root), "utf8")), books);
+  const limit = limitBytes(), skipped = [];
+  if (only.has("thaqalayn")) skipped.push(...await loadThaqalayn(db, fetchThaq, limit));
+  if (only.has("openiti") || books) skipped.push(...await loadOpenITI(db, JSON.parse(fs.readFileSync(new URL("data/haqq-catalog.json", root), "utf8")), books, fetchOi, limit));
+  if (skipped.length) console.warn(`\nНе хватило места (предел ${mb(limit)}, меняется через HAQQ_DB_LIMIT_MB), не загружены: ${skipped.join(", ")}`);
   let done = 0;
   for (;;) {
+    const st = await dbState(db);
+    if (st.size > limit) { console.warn(`\nБаза подошла к пределу (${mb(st.size)} из ${mb(limit)}). Без векторов осталось ${st.pending} отрывков: их находит только поиск по словам.`); break; }
     const todo = await db(`SELECT p.id, p.ref, p.text_ar, s.title FROM haqq_passages p JOIN haqq_sources s ON s.id = p.source_id WHERE p.embedding IS NULL OR p.embed_model IS DISTINCT FROM $1 ORDER BY p.id LIMIT 200`, [EMBED_MODEL]);
     if (!todo.length) break;
     for (let i = 0; i < todo.length; i += 50) await (async (part) => {
       for (let n = 0; ; n++) try {
         const vs = await embedTexts(part.map((p) => asDoc(`${p.title} ${p.ref}`, p.text_ar.slice(0, 6000))), GEMINI_API_KEY);
-        await db(`UPDATE haqq_passages p SET embedding = v.e::vector, embed_model = $3 FROM unnest($1::bigint[], $2::text[]) AS v(id, e) WHERE p.id = v.id`, [part.map((p) => p.id), vs.map((v) => `[${v.join(",")}]`), EMBED_MODEL]);
+        await db(`UPDATE haqq_passages p SET embedding = v.e::halfvec, embed_model = $3 FROM unnest($1::bigint[], $2::text[]) AS v(id, e) WHERE p.id = v.id`, [part.map((p) => p.id), vs.map((v) => `[${v.join(",")}]`), EMBED_MODEL]);
         break;
       } catch (e) { if (n >= 7) throw e; await new Promise((r) => setTimeout(r, Math.min(60000, 1500 * 2 ** n))); }
     })(todo.slice(i, i + 50));
@@ -75,31 +94,35 @@ async function main() {
   console.log("\nГотово.", await db(`SELECT s.title, count(*)::int AS n FROM haqq_passages p JOIN haqq_sources s ON s.id = p.source_id GROUP BY 1`));
 }
 // Книги Thaqalayn: по одной, с паузами, чтобы не упираться в лимит их сервиса
-export async function loadThaqalayn(db, fetchJson = fetchThaq) {
-  const books = (await fetchJson("allbooks")).filter((b) => !SKIP.has(b.bookId));
+export async function loadThaqalayn(db, fetchJson = fetchThaq, limit = Infinity) {
+  const books = (await fetchJson("allbooks")).filter((b) => !SKIP.has(b.bookId)), skipped = [];
   for (const b of books) {
     const info = bookInfo(b);
     const hadiths = await fetchJson(encodeURIComponent(b.bookId));
     const rows = thaqRows(b, Array.isArray(hadiths) ? hadiths : []);
     const expected = b.idRangeMax - b.idRangeMin + 1;
     if (rows.length < expected * 0.9) console.warn(`\n${info.title}: пришло ${rows.length} из ${expected}, проверьте позже`);
+    if (!await hasRoom(db, info.slug, rows, limit)) { skipped.push(info.title); continue; }
     await addPassages(db, await addSource(db, { ...info, ...THAQ_CREDIT, rights_ok: true }), rows);
     process.stdout.write(`\r${info.title}: ${rows.length}                    `);
   }
   console.log();
+  return skipped;
 }
 // Классика из OpenITI по реестру data/haqq-catalog.json (группа B)
-export async function loadOpenITI(db, catalog, keys, fetchText = fetchOi) {
-  const list = catalog.books.filter((b) => b.tier === "B" && (keys ? keys.includes(b.key) : b.default !== false));
+export async function loadOpenITI(db, catalog, keys, fetchText = fetchOi, limit = Infinity) {
+  const list = catalog.books.filter((b) => b.tier === "B" && (keys ? keys.includes(b.key) : b.default !== false)), skipped = [];
   if (keys) for (const k of keys) if (!list.some((b) => b.key === k)) throw new Error(`книги «${k}» нет в реестре`);
   for (const b of list) {
     const { rows, stats } = oiRows(await fetchText(b.openiti.url), b);
     if (rows.length < 20) throw new Error(`${b.title}: всего ${rows.length} отрывков — проверьте файл`);
+    if (!await hasRoom(db, "oi-" + b.key, rows, limit)) { skipped.push(b.title); continue; }
     const id = await addSource(db, { slug: "oi-" + b.key, title: b.title, category: b.category, author: b.author, ...OI_CREDIT, credit_url: b.openiti.url.replace(/^https:\/\/raw\.githubusercontent\.com\/OpenITI\/([^/]+)\/master\//, "https://github.com/OpenITI/$1/blob/master/"), rights_ok: true });
     await addPassages(db, id, rows);
     process.stdout.write(`\r${b.title}: ${rows.length} отрывков, убрано страниц издателя: ${stats.dropped}                    `);
   }
   console.log();
+  return skipped;
 }
 async function fetchOi(url) {
   for (let n = 0; ; n++) {
