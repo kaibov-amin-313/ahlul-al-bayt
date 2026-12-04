@@ -122,7 +122,9 @@ test("внедрение команд остаётся данными", async ()
 test("загрузчик: повтор не дублирует, изменённый текст сбрасывает эмбеддинг", async () => {
   const n = async () => Number((await db("SELECT count(*) c FROM haqq_passages"))[0].c), a = await n();
   const id = await addSource(db, { slug: "kumayl", title: "Дуа Кумайль", category: "dua", credit: "x", license: "x", rights_ok: true }); const rows = duaRows(duas.kumayl);
-  await addPassages(db, id, rows); assert.equal(await n(), a); const nul = async () => Number((await db("SELECT count(*) c FROM haqq_passages WHERE embedding IS NULL"))[0].c); assert.equal(await nul(), 0);
+  const xmin = async () => (await db("SELECT xmin::text x FROM haqq_passages WHERE source_id = $1 ORDER BY id", [id])).map((r) => r.x).join(), before = await xmin();
+  await addPassages(db, id, rows); assert.equal(await n(), a);
+  assert.equal(await xmin(), before, "неизменённые строки не переписываются"); const nul = async () => Number((await db("SELECT count(*) c FROM haqq_passages WHERE embedding IS NULL"))[0].c); assert.equal(await nul(), 0);
   await addPassages(db, id, [{ ...rows[0], ar: rows[0].ar + " تغيير" }]); assert.equal(await nul(), 1);
   assert.equal(rows.length, Math.ceil(duas.kumayl.verses.filter((v) => v.ar).length / 4));
   assert.deepEqual(quranRows({ surahs: [{ number: 1, ayahs: [{ numberInSurah: 1, number: 1, text: "ا" }] }] }, { surahs: [{ ayahs: [{ text: "ب" }] }] }), [{ ref: "1:1", ord: 1, ar: "ا", search: "ب" }]);

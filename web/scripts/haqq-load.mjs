@@ -19,7 +19,10 @@ export async function addPassages(db, id, rows) {
     const b = rows.slice(i, i + 200);
     await db(`INSERT INTO haqq_passages (source_id, ref, ord, text_ar, search, grade, grade_class, url) SELECT $1, * FROM unnest($2::text[], $3::int[], $4::text[], $5::text[], $6::text[], $7::text[], $8::text[])
       ON CONFLICT (source_id, ref) DO UPDATE SET text_ar = excluded.text_ar, search = excluded.search, ord = excluded.ord, grade = excluded.grade, grade_class = excluded.grade_class, url = excluded.url,
-        embedding = CASE WHEN haqq_passages.text_ar = excluded.text_ar THEN haqq_passages.embedding END`,
+        embedding = CASE WHEN haqq_passages.text_ar = excluded.text_ar THEN haqq_passages.embedding END
+      -- неизменённую строку не переписываем: каждая перезапись оставляет в базе старую копию и съедает место
+      WHERE (haqq_passages.text_ar, haqq_passages.search, haqq_passages.ord, haqq_passages.grade, haqq_passages.grade_class, haqq_passages.url)
+        IS DISTINCT FROM (excluded.text_ar, excluded.search, excluded.ord, excluded.grade, excluded.grade_class, excluded.url)`,
       [id, b.map((x) => x.ref), b.map((x) => x.ord), b.map((x) => x.ar), b.map((x) => foldAr(x.search ?? x.ar)), b.map((x) => x.grade ?? null), b.map((x) => x.grade_class ?? "none"), b.map((x) => x.url ?? null)]);
   }
 }
