@@ -12,6 +12,7 @@ import { search } from "../lib/haqq/search.ts";
 import { bookInfo, classify, grades, thaqRows } from "../lib/haqq/thaqalayn.ts";
 import { hasRoom, loadOpenITI, loadThaqalayn, retry } from "../scripts/haqq-load.mjs";
 import { cleanOi, oiRows } from "../lib/haqq/openiti.ts";
+import { asDoc, asQuery, cfKey, embedMany, embedQuery } from "../lib/haqq/embed.ts";
 
 const demo = JSON.parse(fs.readFileSync(new URL("../data/haqq-demo.json", import.meta.url)));
 const duas = JSON.parse(fs.readFileSync(new URL("../data/duas.ar.json", import.meta.url)));
@@ -243,4 +244,24 @@ test("загрузчик: обрыв сети повторяется, насто
     await assert.rejects(retry(async () => { n++; throw new Error('syntax error at or near "x"'); }, "t", 6, 1), /syntax/);
     assert.equal(n, 1);
   } finally { console.warn = warn; }
+});
+test("векторы Cloudflare: ответ, нормализация, лимит, деление пакета", async () => {
+  const key = { account: "acc", token: "tok" }, real = globalThis.fetch, seen = [];
+  const vec = (k) => Array.from({ length: 768 }, (_, i) => (i === k ? 3 : 0));
+  globalThis.fetch = async (url, init) => {
+    const body = JSON.parse(init.body); seen.push({ url, auth: init.headers.authorization, n: body.input.length, dim: body.dimensions, first: body.input[0] });
+    if (body.input.some((t) => t.includes("лимит"))) return new Response(JSON.stringify({ success: false, errors: [{ message: "daily free allocation exceeded" }] }), { status: 429 });
+    if (body.input.length > 2) return new Response(JSON.stringify({ success: false, errors: [{ message: "request too large" }] }), { status: 413 });
+    return Response.json({ success: true, result: { data: body.input.map((_, i) => ({ embedding: vec(i) })), shape: [body.input.length, 768] } });
+  };
+  try {
+    const q = await embedQuery("что такое терпение", key);
+    assert.equal(q.length, 768); assert.equal(q[0], 1);                               // нормализован
+    assert.match(seen[0].url, /accounts\/acc\/ai\/run\/@cf\/google\/embeddinggemma-2$/);
+    assert.equal(seen[0].auth, "Bearer tok"); assert.equal(seen[0].dim, 768); assert.equal(seen[0].first, asQuery("что такое терпение"));
+    const many = await embedMany(["a", "b", "c", "d", "e"].map((t) => asDoc("Коран 1:1", t)), key);
+    assert.equal(many.length, 5);                                                       // 5 → 2+3 → 2+1+2
+    await assert.rejects(embedMany(["лимит", "x", "y"], key), (e) => e.name === "Busy");
+    assert.equal(cfKey({ CF_ACCOUNT_ID: "a" }), null);
+  } finally { globalThis.fetch = real; }
 });

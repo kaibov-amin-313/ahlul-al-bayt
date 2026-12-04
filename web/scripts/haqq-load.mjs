@@ -3,7 +3,7 @@
 import fs from "node:fs";
 import { neon } from "@neondatabase/serverless";
 import { foldAr } from "../lib/haqq/arabic.ts";
-import { asDoc, EMBED_MODEL, embedTexts } from "../lib/haqq/gemini.ts";
+import { asDoc, cfKey, EMBED_MODEL, embedMany } from "../lib/haqq/embed.ts";
 import { OI_CREDIT, oiRows } from "../lib/haqq/openiti.ts";
 import { bookInfo, SKIP, THAQ_API, THAQ_CREDIT, thaqRows } from "../lib/haqq/thaqalayn.ts";
 
@@ -55,8 +55,8 @@ export function duaRows(d) {
 }
 
 async function main() {
-  const { DATABASE_URL, GEMINI_API_KEY } = process.env;
-  if (!DATABASE_URL || !GEMINI_API_KEY) { console.error("Нет DATABASE_URL или GEMINI_API_KEY. Заполните .env.local по образцу .env.example."); process.exit(1); }
+  const { DATABASE_URL } = process.env, cf = cfKey();
+  if (!DATABASE_URL || !cf) { console.error("Нет DATABASE_URL, CF_ACCOUNT_ID или CF_API_TOKEN. Заполните .env.local по образцу .env.example."); process.exit(1); }
   const sql = neon(DATABASE_URL), db = (t, p) => retry(() => sql.query(t, p), "Neon");
   const root = new URL("..", import.meta.url);
   await ensure(db, fs.readFileSync(new URL("db/haqq.sql", root), "utf8"));
@@ -87,15 +87,15 @@ async function main() {
     if (!todo.length) break;
     for (let i = 0; i < todo.length; i += 50) await (async (part) => {
       for (let n = 0; ; n++) try {
-        const vs = await embedTexts(part.map((p) => asDoc(`${p.title} ${p.ref}`, p.text_ar.slice(0, 6000))), GEMINI_API_KEY);
+        const vs = await embedMany(part.map((p) => asDoc(`${p.title} ${p.ref}`, p.text_ar.slice(0, 6000))), cf);
         await db(`UPDATE haqq_passages p SET embedding = v.e::halfvec, embed_model = $3 FROM unnest($1::bigint[], $2::text[]) AS v(id, e) WHERE p.id = v.id`, [part.map((p) => p.id), vs.map((v) => `[${v.join(",")}]`), EMBED_MODEL]);
         break;
       } catch (e) {
-        // 429 бесплатного ключа Gemini — не ошибка, а «подождите»: ждём сколько нужно (дневной лимит сбрасывается в полночь по Тихоокеанскому времени)
+        // 429 бесплатного Cloudflare — не ошибка, а «подождите»: ждём сколько нужно (дневная квота сбрасывается в 00:00 UTC)
         const busy = e?.name === "Busy";
         if (!busy && n >= 7) throw e;
         const ms = busy ? Math.min(300000, 30000 * 2 ** Math.min(n, 4)) : Math.min(60000, 1500 * 2 ** n);
-        if (busy) process.stdout.write(`\rэмбеддинги: ${done}, лимит Gemini — жду ${Math.round(ms / 60000 * 10) / 10} мин ${new Date().toLocaleTimeString("ru")}   `);
+        if (busy) process.stdout.write(`\rэмбеддинги: ${done}, лимит Cloudflare — жду ${Math.round(ms / 60000 * 10) / 10} мин ${new Date().toLocaleTimeString("ru")}   `);
         await new Promise((r) => setTimeout(r, ms));
       }
     })(todo.slice(i, i + 50));
