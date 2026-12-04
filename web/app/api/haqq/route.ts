@@ -27,7 +27,11 @@ export async function POST(req: Request) {
   // x-real-ip ставит сам Vercel, посетитель его подменить не может
   const ip = req.headers.get("x-real-ip") ?? "unknown";
   try {
-    const r = await handle((t, p) => sql.query(t, p as unknown[]) as Promise<Record<string, unknown>[]>, gemini(process.env.GEMINI_API_KEY!), body, ip, process.env.HAQQ_SECRET!);
+    // Настройки базы через пул соединений Neon до сессии не доходят, поэтому ставим их в той же транзакции, что и запрос.
+    // С ними поиск с фильтром (разделы, «только достоверные») добирает кандидатов из индекса HNSW, а не теряет их.
+    const db = async (t: string, p?: unknown[]) =>
+      (await sql.transaction([sql`SET LOCAL hnsw.iterative_scan = relaxed_order`, sql.query(t, p ?? [])]))[1] as Record<string, unknown>[];
+    const r = await handle(db, gemini(process.env.GEMINI_API_KEY!), body, ip, process.env.HAQQ_SECRET!);
     return json(r.status, r.body);
   } catch (e) { console.error("haqq db:", (e as Error).message); return json(503, { error: "База сейчас недоступна. Попробуйте позже." }); }
 }
