@@ -38,3 +38,24 @@ export function tsquery(words: string[]) {
   }
   return [...t].join("|");
 }
+
+// Длинный отрывок (бывают хадисы на 50 000 знаков) модели целиком не отдаём: берём окно там, где гуще всего искомые слова.
+// Окно — кусок исходного текста, поэтому цитаты из него находятся и в полном отрывке.
+export function excerpt(text: string, words: string[], max = 2000): string {
+  if (text.length <= max) return text;
+  const { out, map } = fold(text);
+  const stems = [...new Set(words.flatMap((w) => foldAr(w).split(" ")).filter((x) => x.length >= 3).map((x) => (x.startsWith("ال") && x.length > 4 ? x.slice(2) : x)))];
+  const hits: number[] = [];
+  for (const s of stems) for (let i = out.indexOf(s); i >= 0 && hits.length < 400; i = out.indexOf(s, i + s.length)) hits.push(map[i]);
+  hits.sort((a, b) => a - b);
+  let start = 0, best = 0;
+  for (const h of hits) {
+    const from = Math.max(0, h - max / 4), n = hits.filter((x) => x >= from && x < from + max).length;
+    if (n > best) { best = n; start = from; }
+  }
+  start = Math.min(start, text.length - max);
+  let a = start ? text.indexOf(" ", start) + 1 : 0, b = text.lastIndexOf(" ", start + max);
+  if (a <= 0 || a > start + 200) a = start;
+  if (b <= a || start + max >= text.length) b = Math.min(text.length, start + max);
+  return (a > 0 ? "… " : "") + text.slice(a, b).trim() + (b < text.length ? " …" : "");
+}

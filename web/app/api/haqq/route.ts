@@ -1,8 +1,8 @@
 import { neon } from "@neondatabase/serverless";
 import { haqqMode } from "@/lib/haqq/config";
 import { demo } from "@/lib/haqq/demo";
-import { cfKey, embedQuery } from "@/lib/haqq/embed";
-import { gemini } from "@/lib/haqq/gemini";
+import { cfKey } from "@/lib/haqq/embed";
+import { haqqLlm, neuronBudget } from "@/lib/haqq/llm";
 import { handle, parse } from "@/lib/haqq/handle";
 
 export const maxDuration = 60;
@@ -32,8 +32,7 @@ export async function POST(req: Request) {
     // С ними поиск с фильтром (разделы, «только достоверные») добирает кандидатов из индекса HNSW, а не теряет их.
     const db = async (t: string, p?: unknown[]) =>
       (await sql.transaction([sql`SET LOCAL hnsw.iterative_scan = relaxed_order`, sql.query(t, p ?? [])]))[1] as Record<string, unknown>[];
-    const cf = cfKey()!;
-    const r = await handle(db, gemini(process.env.GEMINI_API_KEY!, (q) => embedQuery(q, cf)), body, ip, process.env.HAQQ_SECRET!);
+    const r = await handle(db, haqqLlm(cfKey()!, process.env.GEMINI_API_KEY, process.env, neuronBudget(db)), body, ip, process.env.HAQQ_SECRET!);
     return json(r.status, r.body);
   } catch (e) { console.error("haqq db:", (e as Error).message); return json(503, { error: "База сейчас недоступна. Попробуйте позже." }); }
 }

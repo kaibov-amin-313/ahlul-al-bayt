@@ -34,6 +34,6 @@ export async function handle(db: Db, llm: Llm, body: unknown, ip: string, secret
     await refund(db, "user", key);
     const busy = (e as Error).name === "Busy";
     console.error("haqq:", (e as Error).message);
-    return busy ? { status: 503, body: { error: "Сервис перегружен. Попробуйте через минуту." } } : { status: 502, body: { error: "Не получилось составить ответ. Вопрос не засчитан, попробуйте ещё раз." } };
+    return busy ? { status: 503, body: { error: "Haqq сейчас перегружен или исчерпал бесплатный лимит ответов на сегодня. Вопрос не засчитан, попробуйте позже." } } : { status: 502, body: { error: "Не получилось составить ответ. Вопрос не засчитан, попробуйте ещё раз." } };
   }
 }
