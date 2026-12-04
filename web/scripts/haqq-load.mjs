@@ -90,7 +90,14 @@ async function main() {
         const vs = await embedTexts(part.map((p) => asDoc(`${p.title} ${p.ref}`, p.text_ar.slice(0, 6000))), GEMINI_API_KEY);
         await db(`UPDATE haqq_passages p SET embedding = v.e::halfvec, embed_model = $3 FROM unnest($1::bigint[], $2::text[]) AS v(id, e) WHERE p.id = v.id`, [part.map((p) => p.id), vs.map((v) => `[${v.join(",")}]`), EMBED_MODEL]);
         break;
-      } catch (e) { if (n >= 7) throw e; await new Promise((r) => setTimeout(r, Math.min(60000, 1500 * 2 ** n))); }
+      } catch (e) {
+        // 429 бесплатного ключа Gemini — не ошибка, а «подождите»: ждём сколько нужно (дневной лимит сбрасывается в полночь по Тихоокеанскому времени)
+        const busy = e?.name === "Busy";
+        if (!busy && n >= 7) throw e;
+        const ms = busy ? Math.min(300000, 30000 * 2 ** Math.min(n, 4)) : Math.min(60000, 1500 * 2 ** n);
+        if (busy) process.stdout.write(`\rэмбеддинги: ${done}, лимит Gemini — жду ${Math.round(ms / 60000 * 10) / 10} мин ${new Date().toLocaleTimeString("ru")}   `);
+        await new Promise((r) => setTimeout(r, ms));
+      }
     })(todo.slice(i, i + 50));
     done += todo.length; process.stdout.write(`\rэмбеддинги: ${done}`);
   }
