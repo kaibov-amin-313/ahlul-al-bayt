@@ -54,7 +54,7 @@ export function duaRows(d) {
 async function main() {
   const { DATABASE_URL, GEMINI_API_KEY } = process.env;
   if (!DATABASE_URL || !GEMINI_API_KEY) { console.error("Нет DATABASE_URL или GEMINI_API_KEY. Заполните .env.local по образцу .env.example."); process.exit(1); }
-  const sql = neon(DATABASE_URL), db = (t, p) => sql.query(t, p);
+  const sql = neon(DATABASE_URL), db = (t, p) => retry(() => sql.query(t, p), "Neon");
   const root = new URL("..", import.meta.url);
   await ensure(db, fs.readFileSync(new URL("db/haqq.sql", root), "utf8"));
   const only = new Set((process.argv.find((x) => x.startsWith("--only="))?.slice(7) ?? "quran,duas,thaqalayn,openiti").split(","));
@@ -124,13 +124,25 @@ export async function loadOpenITI(db, catalog, keys, fetchText = fetchOi, limit 
   console.log();
   return skipped;
 }
-async function fetchOi(url) {
+// Сеть иногда обрывает соединение посреди ответа («terminated»): такие сбои повторяем, остальные ошибки — нет.
+// Все запросы загрузчика можно повторять: вставка идёт через ON CONFLICT, векторы перезаписываются.
+const TRANSIENT = /terminated|fetch failed|other side closed|socket|ECONNRESET|ETIMEDOUT|EAI_AGAIN|UND_ERR|network|\b(?:429|50[234])\b/i;
+export async function retry(f, what, tries = 6, wait = 5000) {
   for (let n = 0; ; n++) {
-    const r = await fetch(url, { headers: { "user-agent": "ahlul-al-bayt-haqq-loader" } }).catch(() => null);
-    if (r?.ok) return r.text();
-    if (n >= 4) throw new Error(`OpenITI ${r?.status ?? "нет ответа"}: ${url}`);
-    await new Promise((x) => setTimeout(x, 5000 * 2 ** n));
+    try { return await f(); } catch (e) {
+      const msg = `${e?.message ?? e} ${e?.cause?.code ?? e?.cause?.message ?? ""}`;
+      if (n + 1 >= tries || !TRANSIENT.test(msg)) throw e;
+      console.warn(`\n${what}: ${msg.trim()}, повтор через ${Math.round(wait * 2 ** n / 1000)} с`);
+      await new Promise((x) => setTimeout(x, wait * 2 ** n));
+    }
   }
+}
+async function fetchOi(url) {
+  return retry(async () => {
+    const r = await fetch(url, { headers: { "user-agent": "ahlul-al-bayt-haqq-loader" } });
+    if (!r.ok) throw new Error(`OpenITI ${r.status}: ${url}`);
+    return r.text();
+  }, "OpenITI");
 }
 async function fetchThaq(path) {
   for (let n = 0; ; n++) {

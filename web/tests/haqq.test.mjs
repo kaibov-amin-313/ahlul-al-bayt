@@ -10,7 +10,7 @@ import { handle, human, parse } from "../lib/haqq/handle.ts";
 import { ipKey, refund, take } from "../lib/haqq/limits.ts";
 import { search } from "../lib/haqq/search.ts";
 import { bookInfo, classify, grades, thaqRows } from "../lib/haqq/thaqalayn.ts";
-import { hasRoom, loadOpenITI, loadThaqalayn } from "../scripts/haqq-load.mjs";
+import { hasRoom, loadOpenITI, loadThaqalayn, retry } from "../scripts/haqq-load.mjs";
 import { cleanOi, oiRows } from "../lib/haqq/openiti.ts";
 
 const demo = JSON.parse(fs.readFileSync(new URL("../data/haqq-demo.json", import.meta.url)));
@@ -230,4 +230,15 @@ test("OpenITI: реестр и загрузка", async () => {
   await db("UPDATE haqq_passages SET embedding = $1::halfvec WHERE embedding IS NULL", [`[${unit(5).join(",")}]`]);
   const after = Number((await db("SELECT pg_database_size(current_database())::float8 s"))[0].s);
   assert.ok(await hasRoom(db, "oi-t", oiRows(text, {}).rows, after + 1000));
+});
+test("загрузчик: обрыв сети повторяется, настоящая ошибка — нет", async () => {
+  const warn = console.warn; console.warn = () => {};
+  try {
+    let n = 0;
+    assert.equal(await retry(async () => { if (++n < 3) throw new TypeError("terminated"); return "ok"; }, "t", 6, 1), "ok");
+    assert.equal(n, 3);
+    n = 0;
+    await assert.rejects(retry(async () => { n++; throw new Error('syntax error at or near "x"'); }, "t", 6, 1), /syntax/);
+    assert.equal(n, 1);
+  } finally { console.warn = warn; }
 });
