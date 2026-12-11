@@ -19,8 +19,9 @@ export default function Reader({ slug, verses, translated, note }: { slug: strin
   const set = (x: Partial<Prefs>) => setP((o) => { const n = { ...o, ...x }; save("reader", n); return n; });
 
   const sections = useMemo(() => verses.map((v, i) => ({ i, name: v.section })).filter((s) => s.name), [verses]);
-  const total = verses.length - sections.length;
-  const num = useMemo(() => { let n = 0; return verses.map((v) => (v.section ? n : ++n)); }, [verses]);
+  const line = (v: Verse) => !v.section && !v.note;
+  const total = verses.filter(line).length;
+  const num = useMemo(() => { let n = 0; return verses.map((v) => (line(v) ? ++n : n)); }, [verses]);
   const part = [...sections].reverse().find((s) => s.i <= on);
 
   useEffect(() => { setP({ ...DEF, ...read("reader", DEF) }); setResume(read("at-" + slug, 0)); }, [slug]);
@@ -28,6 +29,7 @@ export default function Reader({ slug, verses, translated, note }: { slug: strin
   // свет читателя: строка в середине экрана загорается
   useEffect(() => {
     const els = [...box.current!.querySelectorAll<HTMLElement>("[data-v]")];
+    if (!els.length) return;
     let raf = 0, last = -1, timer = 0;
     const run = () => {
       raf = requestAnimationFrame(run);
@@ -66,8 +68,9 @@ export default function Reader({ slug, verses, translated, note }: { slug: strin
       <div className="reader" ref={box} style={{ "--ar": `${SIZES[p.size]}px` } as React.CSSProperties}>
         {verses.map((v, i) => v.section
           ? <h2 key={i} data-i={i} tabIndex={-1}>{v.section}</h2>
+          : v.note ? <p key={i} className="v-note">{v.note}</p>
           : <div key={i} className="verse" data-i={i} data-v={i} tabIndex={-1} data-on={i === on ? "" : undefined}>
-              <p className="v-ar" lang="ar">{v.ar}</p>
+              {v.ar && <p className="v-ar" lang="ar">{v.ar}</p>}
               {translated && p.tr && v.tr && <p className="v-tr">{v.tr}</p>}
               {translated && p.ru && v.ru && <p className="v-ru">{v.ru}</p>}
             </div>)}

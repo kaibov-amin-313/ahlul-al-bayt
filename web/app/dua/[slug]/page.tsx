@@ -3,10 +3,10 @@ import { notFound } from "next/navigation";
 import Footer from "@/components/Footer";
 import Reader from "@/components/Reader";
 import Scenes from "@/components/Scenes";
-import { duas, getDua, showTranslation } from "@/lib/duas";
+import { getDua, listed, showTranslation } from "@/lib/duas";
 type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
-export const generateStaticParams = () => Object.keys(duas).map((slug) => ({ slug }));
+export const generateStaticParams = () => listed.map(([slug]) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const d = getDua((await params).slug);
   return { title: d?.title, description: d?.desc };
@@ -23,7 +23,7 @@ export default async function Page({ params }: Props) {
           <p className="rise">{d.desc}</p>
         </header>
         <div className="dua-body" data-scene="read">
-          <Reader slug={slug} verses={d.verses} translated={showTranslation} note={showTranslation ? "Перевод и транскрипция: arsh313.com" : "Русский перевод появится после согласия переводчика."} />
+          <Reader slug={slug} verses={d.verses} translated={showTranslation} note={showTranslation ? "Перевод и транскрипция: Ahlul al-Bayt" : "Русский перевод скоро появится."} />
         </div>
       </main>
       <Footer /><Scenes />
