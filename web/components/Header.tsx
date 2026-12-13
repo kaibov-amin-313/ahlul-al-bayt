@@ -3,9 +3,9 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getLenis } from "@/lib/lenis";
 import Mark from "./Mark";
-import { haqqLink, sections as base } from "@/lib/sections";
-export default function Header({ haqq }: { haqq: boolean }) {
-  const sections = haqq ? [...base, haqqLink] : base;
+import { haqqLink, nauhaLink, sections as base } from "@/lib/sections";
+export default function Header({ haqq, nauha }: { haqq: boolean; nauha?: boolean }) {
+  const sections = [...base, ...(nauha ? [nauhaLink] : []), ...(haqq ? [haqqLink] : [])];
   const dlg = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
   useEffect(() => {

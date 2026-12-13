@@ -3,7 +3,7 @@ import Link from "next/link";
 import Footer from "@/components/Footer";
 import Scenes from "@/components/Scenes";
 import { GROUPS, listed } from "@/lib/duas";
-export const metadata: Metadata = { title: "Дуа" };
+export const metadata: Metadata = { title: "Дуа, мунаджаты и зияраты", description: "Дуа Кумайль, Тавассуль, Нудба, Ахд, Абу Хамза Сумали, Джаушан Кабир, Зиярат Ашура и другие молитвы: арабский текст, транскрипция и перевод на русский.", alternates: { canonical: "/dua" } };
 export default function Page() {
   return (
     <>

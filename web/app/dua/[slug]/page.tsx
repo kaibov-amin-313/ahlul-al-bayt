@@ -8,8 +8,9 @@ type Props = { params: Promise<{ slug: string }> };
 export const dynamicParams = false;
 export const generateStaticParams = () => listed.map(([slug]) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const d = getDua((await params).slug);
-  return { title: d?.title, description: d?.desc };
+  const slug = (await params).slug, d = getDua(slug);
+  // «Дуа Кумайль текст на русском» — так ищут; описание это отражает
+  return { title: d && (showTranslation ? `${d.title}: текст, транскрипция и перевод` : d.title), description: d && (showTranslation ? `${d.desc} Арабский текст, транскрипция и перевод на русский язык.` : d.desc), alternates: { canonical: `/dua/${slug}` } };
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params, d = getDua(slug);

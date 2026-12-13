@@ -5,4 +5,5 @@ export const sections = [
   { href: "/library", name: "Библиотека", note: "134 книги на четырёх языках" },
   { href: "/questions", name: "Вопросы", note: "Короткие ответы" },
 ];
+export const nauhaLink = { href: "/nauha", name: "Нохи", note: "Нохи и марсии с текстом" };
 export const haqqLink = { href: "/haqq", name: "Haqq", note: "Вопросы к первоисточникам" };

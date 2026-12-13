@@ -11,7 +11,7 @@ export const generateStaticParams = () => masumin.map(({ slug }) => ({ slug }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const it = masumin.find((x) => x.slug === slug);
-  return { title: it?.name, description: it?.bio[0] };
+  return { title: it?.name, description: it?.bio[0], alternates: { canonical: `/imams/${slug}` } };
 }
 export default async function Page({ params }: Props) {
   const { slug } = await params;

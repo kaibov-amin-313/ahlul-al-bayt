@@ -12,7 +12,7 @@ export const dynamicParams = false;
 export const generateStaticParams = () => books.map(({ id }) => ({ id }));
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params, b = books.find((x) => x.id === id);
-  return { title: b?.title, description: b && `${THEMES[b.theme]}. ${LANGS[b.lang]} язык, ${pagesRu(b.pages)}.` };
+  return { title: b?.title, description: b && `${THEMES[b.theme]}. ${LANGS[b.lang]} язык, ${pagesRu(b.pages)}. Читать онлайн.`, alternates: { canonical: `/library/${id}` } };
 }
 export default async function Page({ params }: Props) {
   const { id } = await params, b = books.find((x) => x.id === id);
