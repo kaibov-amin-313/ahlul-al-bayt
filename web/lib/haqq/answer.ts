@@ -48,7 +48,10 @@ export function verify(raw: unknown, passages: Passage[]): Result {
   return { status: "answered", claims, sources, dropped };
 }
 
-export async function answer(db: Db, llm: Llm, question: string, categories: string[] | null, strict = true): Promise<Result> {
+// Дополнительный источник отрывков помимо базы (например, «Бихар аль-анвар» из файлов): получает те же ключевые слова
+export type Extra = (words: string[], categories: string[] | null, strict: boolean) => Passage[] | Promise<Passage[]>;
+
+export async function answer(db: Db, llm: Llm, question: string, categories: string[] | null, strict = true, extra?: Extra): Promise<Result> {
   const [vector, plan] = await Promise.all([
     llm.embed(question),
     // без подобранных слов поиск идёт только по смыслу — это хуже, но не повод не отвечать
@@ -56,7 +59,12 @@ export async function answer(db: Db, llm: Llm, question: string, categories: str
   ]);
   const w = (plan as { words?: unknown })?.words;
   const words = Array.isArray(w) ? w.filter((x): x is string => typeof x === "string") : [];
-  const passages = (await search(db, vector, words, categories, 8, strict)).map((p) => ({ ...p, text_ar: excerpt(p.text_ar, words) }));
+  const [found, more] = await Promise.all([
+    search(db, vector, words, categories, 8, strict),
+    // дополнительный источник не должен ронять ответ: без него отвечаем по базе
+    extra && words.length ? Promise.resolve().then(() => extra(words, categories, strict)).catch((e) => { console.warn("haqq extra:", (e as Error).message); return []; }) : [],
+  ]);
+  const passages = [...found, ...more].map((p) => ({ ...p, text_ar: excerpt(p.text_ar, words) }));
   if (!passages.length) return { status: "not_found", claims: [], sources: [] };
   const user = JSON.stringify({ question, passages: passages.map((p, i) => ({ n: i + 1, source: p.title, ref: p.ref, grade: p.grade ?? undefined, text: p.text_ar, translation: p.text_ru ?? undefined })) });
   return verify(await llm.answer(SYS, user, SCHEMA), passages);

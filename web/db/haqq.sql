@@ -44,3 +44,13 @@ CREATE TABLE IF NOT EXISTS haqq_usage (
   count        int NOT NULL,
   PRIMARY KEY (scope, key)
 );
+
+-- Машинный перевод страниц «Бихар аль-анвар»: переводим только по просьбе читателя и храним, чтобы не переводить дважды
+CREATE TABLE IF NOT EXISTS bihar_tr (
+  v          int NOT NULL,
+  p          int NOT NULL,
+  ru         jsonb NOT NULL,          -- перевод по абзацам страницы, null там, где модель абзац пропустила
+  model      text,
+  created_at timestamptz NOT NULL DEFAULT now(),
+  PRIMARY KEY (v, p)
+);

@@ -6,3 +6,5 @@ public/pdfjs/
 .env*
 !.env.example
 public/books/
+public/bihar/
+bihar-search/

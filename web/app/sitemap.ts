@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { vols as bihar } from "@/lib/bihar/info";
 import { books } from "@/lib/books";
 import { listed } from "@/lib/duas";
 import { haqqMode } from "@/lib/haqq/config";
@@ -23,5 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...masumin.map((m) => page(`/imams/${m.slug}`, 0.8)),
     ...nauha.map((n) => page(`/nauha/${n.slug}`, 0.7)),
     ...books.map((b) => page(`/library/${b.id}`, 0.5)),
+    page("/library/bihar", 0.7),
+    ...bihar.map((x) => page(`/library/bihar/${x.v}`, 0.4)),
   ];
 }

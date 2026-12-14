@@ -7,6 +7,8 @@ import path from "node:path";
 const localBooks = fs.existsSync(path.resolve(__dirname, "public/books"));
 
 const config: NextConfig = { turbopack: { root: path.resolve(__dirname) }, devIndicators: false, agentRules: false,
+  // поиск по «Бихар аль-анвар» (и Haqq, который берёт из него отрывки) читает файлы томов с диска функции (их пишет scripts/bihar-build.mjs)
+  outputFileTracingIncludes: { "/api/bihar/search": ["./bihar-search/**", "./public/bihar/v*.json"], "/api/haqq": ["./bihar-search/**", "./public/bihar/v*.json"], "/api/bihar/translate": ["./public/bihar/v*.json"] },
   rewrites: async () => (localBooks ? [] : [{ source: "/books/:path*", destination: "https://www.ahlul-al-bayt.org/books/:path*" }]),
   headers: async () => [
     { source: "/books/:path*", headers: [{ key: "Cache-Control", value: "public, max-age=86400" }] },

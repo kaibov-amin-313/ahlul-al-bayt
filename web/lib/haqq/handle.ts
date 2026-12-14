@@ -1,4 +1,4 @@
-import { answer } from "./answer.ts";
+import { answer, type Extra } from "./answer.ts";
 import { DAY_LIMIT, USER_LIMIT, USER_WINDOW } from "./config.ts";
 import { ipKey, refund, sweep, take } from "./limits.ts";
 import { CATEGORIES, type Db, type Llm, type Result } from "./types.ts";
@@ -16,7 +16,7 @@ export function parse(body: unknown): { question: string; categories: string[] |
   return { question: q, categories: c.length ? [...new Set(c)] : null, strict: b.strict !== false };
 }
 
-export async function handle(db: Db, llm: Llm, body: unknown, ip: string, secret: string): Promise<Out> {
+export async function handle(db: Db, llm: Llm, body: unknown, ip: string, secret: string, extra?: Extra): Promise<Out> {
   const p = parse(body);
   if (typeof p === "string") return { status: 400, body: { error: p } };
   const key = ipKey(ip, secret);
@@ -26,7 +26,7 @@ export async function handle(db: Db, llm: Llm, body: unknown, ip: string, secret
   if (!d.ok) { await refund(db, "user", key); return { status: 429, body: { error: `Общий лимит вопросов на сегодня исчерпан. Попробуйте через ${human(d.wait)}.`, wait: d.wait } }; }
   if (Math.random() < 0.02) sweep(db).catch(() => {});
   try {
-    const { dropped, ...r } = await answer(db, llm, p.question, p.categories, p.strict);
+    const { dropped, ...r } = await answer(db, llm, p.question, p.categories, p.strict, extra);
     if (dropped) console.warn("haqq: отброшено непроверенных утверждений:", dropped);
     return { status: 200, body: r };
   } catch (e) {
