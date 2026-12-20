@@ -28,14 +28,25 @@ function Panel() {
     const key = (e: KeyboardEvent) => { if (e.key === "Escape") close(); };
     addEventListener("keydown", key); return () => removeEventListener("keydown", key);
   }, [open]);
-  // пока видны кнопки первого экрана, кнопка Haqq прячется и не закрывает их
+  // кнопка Haqq прячется, когда у нижнего края экрана под ней оказывается кнопка страницы
   useEffect(() => {
-    const els = document.querySelectorAll(".hero .row");
-    if (!els.length || typeof IntersectionObserver === "undefined") return;
+    if (typeof IntersectionObserver === "undefined") return;
     const seen = new Set<Element>();
-    const io = new IntersectionObserver((es) => { es.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target))); setClear(seen.size > 0); });
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    let io: IntersectionObserver | null = null, t = 0;
+    const watch = () => {
+      io?.disconnect(); seen.clear();
+      io = new IntersectionObserver((es) => {
+        es.forEach((e) => (e.isIntersecting && e.boundingClientRect.right > innerWidth - 200 ? seen.add(e.target) : seen.delete(e.target)));
+        setClear(seen.size > 0);
+      }, { rootMargin: `-${Math.max(0, innerHeight - 120)}px 0px 0px 0px` });
+      document.querySelectorAll("main .btn").forEach((el) => io!.observe(el));
+    };
+    watch();
+    const hasBtn = (n: Node) => n instanceof Element && (n.matches(".btn") || !!n.querySelector(".btn"));
+    const mo = new MutationObserver((ms) => { if (ms.some((m) => [...m.addedNodes].some(hasBtn))) { clearTimeout(t); t = window.setTimeout(watch, 300); } });
+    mo.observe(document.querySelector("main") ?? document.body, { childList: true, subtree: true });
+    addEventListener("resize", watch);
+    return () => { io?.disconnect(); mo.disconnect(); clearTimeout(t); removeEventListener("resize", watch); };
   }, []);
   return (
     <div className="hq-w" data-open={open || undefined} data-hide={(clear && !open) || undefined}>
