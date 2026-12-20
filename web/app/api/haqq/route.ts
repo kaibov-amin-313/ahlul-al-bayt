@@ -4,6 +4,7 @@ import { demo } from "@/lib/haqq/demo";
 import { cfKey } from "@/lib/haqq/embed";
 import { haqqLlm, neuronBudget } from "@/lib/haqq/llm";
 import { handle, parse } from "@/lib/haqq/handle";
+import { biharPassages } from "@/lib/bihar/haqq";
 
 export const maxDuration = 60;
 const json = (status: number, body: unknown) => Response.json(body, { status, headers: { "cache-control": "no-store" } });
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
     // С ними поиск с фильтром (разделы, «только достоверные») добирает кандидатов из индекса HNSW, а не теряет их.
     const db = async (t: string, p?: unknown[]) =>
       (await sql.transaction([sql`SET LOCAL hnsw.iterative_scan = relaxed_order`, sql.query(t, p ?? [])]))[1] as Record<string, unknown>[];
-    const r = await handle(db, haqqLlm(cfKey()!, process.env.GEMINI_API_KEY, process.env, neuronBudget(db)), body, ip, process.env.HAQQ_SECRET!);
+    const r = await handle(db, haqqLlm(cfKey()!, process.env.GEMINI_API_KEY, process.env, neuronBudget(db)), body, ip, process.env.HAQQ_SECRET!, biharPassages);
     return json(r.status, r.body);
   } catch (e) { console.error("haqq db:", (e as Error).message); return json(503, { error: "База сейчас недоступна. Попробуйте позже." }); }
 }

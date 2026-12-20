@@ -109,8 +109,13 @@ export const resetCool = () => cool.clear();
 
 const list = (s: string) => s.split(",").map((x) => x.trim()).filter(Boolean);
 
+// По имени модели — функция вызова: «@cf/…» идут в Cloudflare, остальные в Gemini (если есть ключ)
+export const generators = (cf: CfKey, geminiKey?: string, budget?: Budget) => (name: string): Gen | null =>
+  name.startsWith("@cf/") ? cloudflare(cf, name, budget) : geminiKey ? gemini(geminiKey, name) : null;
+export const modelList = list;
+
 export function haqqLlm(cf: CfKey, geminiKey?: string, env = process.env, budget?: Budget): Llm {
-  const gen = (name: string): Gen | null => (name.startsWith("@cf/") ? cloudflare(cf, name, budget) : geminiKey ? gemini(geminiKey, name) : null);
+  const gen = generators(cf, geminiKey, budget);
   return {
     embed: (q) => embedQuery(q, cf),
     // на подбор слов — несколько секунд: без них поиск всё равно работает по смыслу
