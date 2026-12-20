@@ -7,7 +7,7 @@ import Mark from "../Mark";
 import { Answer } from "./Answer";
 import { useHaqq } from "./useHaqq";
 
-const IDEAS = ["Что Коран говорит о терпении?", "Кто такие Ахль аль-Байт?", "Что сказано о родителях?", "Как описана справедливость?"];
+export const IDEAS = ["Что Коран говорит о терпении?", "Кто такие Ахль аль-Байт?", "Что сказано о родителях?", "Как описана справедливость?"];
 
 export default function Ask({ cats }: { cats: string[] }) {
   const { turns, busy, ask, clear } = useHaqq();
